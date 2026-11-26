@@ -3,15 +3,17 @@ import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import BlogList from "@/app/components/bloglist";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
     title: "Blog — Kayfolios",
     description:
-        "Tulisan seputar web development, project management, dan catatan belajar oleh Kornelius Rhesa.",
+        "Notes on web development, informatics teaching, IT competition coaching, and things I learn along the way.",
 };
 
-export default function BlogPage() {
-    const posts = getAllPosts();
-    const tags = getAllTags(posts);
+export default async function BlogPage() {
+    const posts = await getAllPosts();
+    const tags = await getAllTags(posts);
 
     return (
         <div className="bg-background min-h-screen flex flex-col">
@@ -25,7 +27,7 @@ export default function BlogPage() {
                             Kayfolios // Journal
                         </span>
                         <span className="text-xs text-secondaryWhite">
-                            {posts.length} artikel dipublikasikan
+                            {posts.length} {posts.length === 1 ? "article" : "articles"} published
                         </span>
                     </div>
 
@@ -35,8 +37,8 @@ export default function BlogPage() {
                     </h1>
 
                     <p className="text-secondaryWhite text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
-                        Catatan seputar web development, arsitektur frontend, manajemen proyek, dan
-                        hal-hal yang kupelajari sambil membangun produk.
+                        Notes on teaching informatics, coaching student IT teams, web development,
+                        and things I learn while building products.
                     </p>
                 </section>
 

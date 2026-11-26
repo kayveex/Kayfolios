@@ -2,8 +2,9 @@ import { getAllPosts } from "@/lib/posts";
 import Title from "./small/title";
 import BlogCard from "./small/blogcard";
 
-const LatestPostsSection = () => {
-    const latestPosts = getAllPosts().slice(0, 3);
+const LatestPostsSection = async () => {
+    const posts = await getAllPosts();
+    const latestPosts = posts.slice(0, 3);
 
     if (latestPosts.length === 0) return null;
 

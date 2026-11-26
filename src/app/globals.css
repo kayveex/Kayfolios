@@ -32,7 +32,25 @@ html {
   background: #FFA841;
 }
 
-/* Clean prose tweaks for MDX articles */
+/* Clean prose tweaks for blog articles */
+.prose-kayfolios h2,
+.prose-kayfolios h3 {
+  scroll-margin-top: 6rem;
+}
+
+.prose-kayfolios h2::before {
+  content: "# ";
+  color: #FFA841;
+  font-weight: 700;
+}
+
+.prose-kayfolios blockquote {
+  border-left: 4px solid #FFA841;
+  background-color: #21252B;
+  padding: 0.75rem 1.25rem;
+  font-style: normal;
+}
+
 .prose-kayfolios pre {
   background-color: #1B1E23 !important;
   border: 2px solid rgba(255, 255, 255, 0.2);
@@ -61,8 +79,23 @@ html {
 }
 
 .prose-kayfolios table {
+  display: block;
+  overflow-x: auto;
   border-collapse: collapse;
   border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Tiptap Editor styling */
+.tiptap p.is-editor-empty:first-child::before {
+  color: #6B7280;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap:focus {
+  outline: none;
 }
 
 .prose-kayfolios th {

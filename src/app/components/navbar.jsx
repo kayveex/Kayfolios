@@ -7,10 +7,11 @@ import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
     { href: "/#home_sec", label: "home" },
+    { href: "/#teaching_sec", label: "teaching" },
+    { href: "/#moments_sec", label: "moments" },
     { href: "/#projects_sec", label: "projects" },
-    { href: "/#skills_sec", label: "skills" },
-    { href: "/#contact_sec", label: "contact" },
     { href: "/blog", label: "blog", isBlog: true },
+    { href: "/#contact_sec", label: "contact" },
 ];
 
 const Navbar = () => {

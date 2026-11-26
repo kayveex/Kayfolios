@@ -1,0 +1,350 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+    ArrowSquareOut,
+    Article,
+    Calendar,
+    MagnifyingGlass,
+    NotePencil,
+    Plus,
+    SignOut,
+    Trash,
+} from "@phosphor-icons/react";
+
+const AdminDashboard = ({ initialPosts }) => {
+    const router = useRouter();
+    const [posts, setPosts] = useState(initialPosts);
+    const [filterStatus, setFilterStatus] = useState("all"); // 'all' | 'published' | 'draft'
+    const [searchQuery, setSearchQuery] = useState("");
+    const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+    const [busyId, setBusyId] = useState(null);
+
+    const stats = useMemo(() => {
+        const published = posts.filter((p) => p.status === "published").length;
+        const draft = posts.filter((p) => p.status === "draft").length;
+        return { total: posts.length, published, draft };
+    }, [posts]);
+
+    const filteredPosts = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return posts.filter((post) => {
+            if (filterStatus !== "all" && post.status !== filterStatus) return false;
+            if (!q) return true;
+            return (
+                post.title.toLowerCase().includes(q) ||
+                post.slug.toLowerCase().includes(q) ||
+                post.tags.some((t) => t.toLowerCase().includes(q))
+            );
+        });
+    }, [posts, filterStatus, searchQuery]);
+
+    const handleToggleStatus = async (post) => {
+        const nextStatus = post.status === "published" ? "draft" : "published";
+        setBusyId(post.id);
+
+        try {
+            const res = await fetch(`/api/admin/posts/${post.id}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: nextStatus }),
+            });
+            if (res.ok) {
+                const { post: updated } = await res.json();
+                setPosts((prev) =>
+                    prev.map((p) =>
+                        p.id === post.id
+                            ? { ...p, status: updated.status, publishedAt: updated.publishedAt }
+                            : p
+                    )
+                );
+                router.refresh();
+            }
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const handleDelete = async (id) => {
+        setBusyId(id);
+        try {
+            const res = await fetch(`/api/admin/posts/${id}`, { method: "DELETE" });
+            if (res.ok) {
+                setPosts((prev) => prev.filter((p) => p.id !== id));
+                setConfirmDeleteId(null);
+                router.refresh();
+            }
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const handleLogout = async () => {
+        await fetch("/api/admin/logout", { method: "POST" });
+        router.push("/admin/login");
+        router.refresh();
+    };
+
+    return (
+        <div className="min-h-screen bg-background flex flex-col">
+            {/* Top Header */}
+            <header className="sticky top-0 z-30 bg-surface border-b-2 border-primaryYellow px-6 py-3.5">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                        <span className="bg-primaryYellow text-background font-bold text-xs px-2.5 py-1 uppercase tracking-wider">
+                            Blogger Studio
+                        </span>
+                        <h1 className="text-primaryWhite font-bold text-base sm:text-lg">
+                            Kayfolios Admin
+                        </h1>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                        <Link
+                            href="/blog"
+                            target="_blank"
+                            className="px-3 py-1.5 text-xs font-semibold bg-surfaceDark border-2 border-primaryWhite/40 text-primaryWhite hover:border-primaryYellow hover:text-primaryYellow inline-flex items-center gap-1.5"
+                        >
+                            <span>View Blog</span>
+                            <ArrowSquareOut size={14} />
+                        </Link>
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                            className="px-3 py-1.5 text-xs font-semibold bg-surfaceDark border-2 border-primaryWhite/40 text-secondaryWhite hover:border-red-400 hover:text-red-300 inline-flex items-center gap-1.5"
+                        >
+                            <SignOut size={14} />
+                            <span className="hidden sm:inline">Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div className="flex-1 w-full max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 items-start">
+                {/* Blogger-style Left Sidebar */}
+                <aside className="flex flex-col gap-4">
+                    <Link
+                        href="/admin/posts/new"
+                        className="w-full py-3 px-4 bg-primaryYellow text-background font-bold text-sm border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150 inline-flex items-center justify-center gap-2"
+                    >
+                        <Plus size={18} weight="bold" />
+                        New Post
+                    </Link>
+
+                    <nav className="bg-surface border-2 border-primaryWhite/40 p-2 flex flex-col gap-1">
+                        {[
+                            { key: "all", label: "All Posts", count: stats.total },
+                            { key: "published", label: "Published", count: stats.published },
+                            { key: "draft", label: "Drafts", count: stats.draft },
+                        ].map((tab) => {
+                            const active = filterStatus === tab.key;
+                            return (
+                                <button
+                                    key={tab.key}
+                                    type="button"
+                                    onClick={() => setFilterStatus(tab.key)}
+                                    className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold transition-colors ${
+                                        active
+                                            ? "bg-primaryYellow text-background"
+                                            : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                                    }`}
+                                >
+                                    <span className="inline-flex items-center gap-2">
+                                        <Article size={15} />
+                                        {tab.label}
+                                    </span>
+                                    <span
+                                        className={`px-1.5 py-0.5 text-[11px] ${
+                                            active ? "bg-background text-primaryYellow" : "bg-surfaceDark"
+                                        }`}
+                                    >
+                                        {tab.count}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </nav>
+
+                    <div className="bg-surface border-2 border-primaryWhite/25 p-4 text-xs text-secondaryWhite space-y-1.5">
+                        <p className="text-primaryWhite font-bold">Database Connected</p>
+                        <p className="text-[11px] leading-relaxed">
+                            Posts and uploaded images are stored in Supabase PostgreSQL and go live
+                            immediately on your blog.
+                        </p>
+                    </div>
+                </aside>
+
+                {/* Main Posts List */}
+                <main className="flex flex-col gap-5">
+                    {/* Search Bar */}
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface border-2 border-primaryWhite/30 p-3.5">
+                        <div className="relative flex-1">
+                            <MagnifyingGlass
+                                size={16}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-primaryYellow"
+                            />
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search posts by title, slug, or tag..."
+                                className="w-full bg-surfaceDark text-primaryWhite text-xs sm:text-sm pl-9 pr-4 py-2 border border-primaryWhite/30 focus:border-primaryYellow focus:outline-none"
+                            />
+                        </div>
+                        <span className="text-xs text-secondaryWhite shrink-0">
+                            {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}
+                        </span>
+                    </div>
+
+                    {/* Posts Rows */}
+                    {filteredPosts.length === 0 ? (
+                        <div className="bg-surface border-2 border-primaryWhite/30 p-12 text-center flex flex-col items-center gap-4">
+                            <p className="text-primaryWhite text-sm font-semibold">
+                                No posts in this category yet.
+                            </p>
+                            <Link
+                                href="/admin/posts/new"
+                                className="px-4 py-2 bg-primaryYellow text-background font-bold text-xs border-2 border-primaryYellow shadow-brutal-sm"
+                            >
+                                + Write First Post
+                            </Link>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-3">
+                            {filteredPosts.map((post) => (
+                                <article
+                                    key={post.id}
+                                    className="bg-surface border-2 border-primaryWhite/60 hover:border-primaryYellow p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors"
+                                >
+                                    <div className="flex items-start gap-4 min-w-0 flex-1">
+                                        {post.coverImage ? (
+                                            <img
+                                                src={post.coverImage}
+                                                alt={post.title}
+                                                className="w-16 h-16 object-cover border border-primaryWhite/40 shrink-0 hidden sm:block"
+                                            />
+                                        ) : (
+                                            <div className="w-16 h-16 bg-surfaceDark border border-primaryWhite/20 shrink-0 hidden sm:flex items-center justify-center text-primaryYellow font-bold text-xs">
+                                                POST
+                                            </div>
+                                        )}
+
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex flex-wrap items-center gap-2 mb-1">
+                                                <span
+                                                    className={`text-[10px] font-bold uppercase px-2 py-0.5 border ${
+                                                        post.status === "published"
+                                                            ? "bg-primaryYellow text-background border-primaryYellow"
+                                                            : "bg-surfaceDark text-secondaryWhite border-primaryWhite/30"
+                                                    }`}
+                                                >
+                                                    {post.status === "published" ? "Published" : "Draft"}
+                                                </span>
+                                                <span className="text-[11px] text-secondaryWhite inline-flex items-center gap-1">
+                                                    <Calendar size={12} className="text-primaryYellow" />
+                                                    {post.date
+                                                        ? new Date(post.date).toLocaleDateString("en-US", {
+                                                              month: "short",
+                                                              day: "numeric",
+                                                              year: "numeric",
+                                                          })
+                                                        : "-"}
+                                                </span>
+                                            </div>
+
+                                            <Link
+                                                href={`/admin/posts/${post.id}/edit`}
+                                                className="text-primaryWhite font-bold text-sm sm:text-base hover:text-primaryYellow transition-colors line-clamp-1"
+                                            >
+                                                {post.title}
+                                            </Link>
+
+                                            <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                                                <span className="text-[11px] text-secondaryWhite/80">
+                                                    /blog/{post.slug}
+                                                </span>
+                                                {post.tags.map((t) => (
+                                                    <span
+                                                        key={t}
+                                                        className="text-[10px] text-primaryYellow bg-surfaceDark px-1.5 py-0.5 border border-primaryYellow/40"
+                                                    >
+                                                        #{t}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Row Actions */}
+                                    <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+                                        <Link
+                                            href={`/admin/posts/${post.id}/edit`}
+                                            className="px-3 py-1.5 text-xs font-semibold bg-surfaceDark border border-primaryWhite/40 text-primaryWhite hover:border-primaryYellow hover:text-primaryYellow inline-flex items-center gap-1.5"
+                                        >
+                                            <NotePencil size={14} />
+                                            Edit
+                                        </Link>
+
+                                        <button
+                                            type="button"
+                                            disabled={busyId === post.id}
+                                            onClick={() => handleToggleStatus(post)}
+                                            className="px-3 py-1.5 text-xs font-semibold bg-surfaceDark border border-primaryWhite/40 text-secondaryWhite hover:border-primaryYellow hover:text-primaryYellow disabled:opacity-50"
+                                        >
+                                            {post.status === "published" ? "Move to Draft" : "Publish"}
+                                        </button>
+
+                                        {post.status === "published" && (
+                                            <Link
+                                                href={`/blog/${post.slug}`}
+                                                target="_blank"
+                                                title="View Post"
+                                                className="p-1.5 bg-surfaceDark border border-primaryWhite/40 text-secondaryWhite hover:border-primaryYellow hover:text-primaryYellow"
+                                            >
+                                                <ArrowSquareOut size={15} />
+                                            </Link>
+                                        )}
+
+                                        {confirmDeleteId === post.id ? (
+                                            <div className="inline-flex items-center gap-1">
+                                                <button
+                                                    type="button"
+                                                    disabled={busyId === post.id}
+                                                    onClick={() => handleDelete(post.id)}
+                                                    className="px-2.5 py-1.5 text-xs font-bold bg-red-600 text-white border border-red-500"
+                                                >
+                                                    Confirm Delete
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setConfirmDeleteId(null)}
+                                                    className="px-2 py-1.5 text-xs text-secondaryWhite hover:text-primaryWhite"
+                                                >
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                title="Delete Post"
+                                                onClick={() => setConfirmDeleteId(post.id)}
+                                                className="p-1.5 bg-surfaceDark border border-primaryWhite/40 text-secondaryWhite hover:border-red-400 hover:text-red-400"
+                                            >
+                                                <Trash size={15} />
+                                            </button>
+                                        )}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </main>
+            </div>
+        </div>
+    );
+};
+
+export default AdminDashboard;

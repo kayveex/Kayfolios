@@ -47,17 +47,22 @@ const HeroSection = () => {
             {/* Left Intro */}
             <div className="flex flex-col w-full lg:w-1/2 items-start">
                 <span className="text-xs font-bold uppercase tracking-wider bg-primaryYellow text-background px-2.5 py-1 mb-5">
-                    Portfolio &amp; Dev Blog
+                    High School Informatics Teacher &amp; Web Developer
                 </span>
 
                 <div id="typing-text-hero" className="w-full">
                     <h1 className="text-primaryWhite text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight gradient-orange">
                         Hi There, I am
                     </h1>
-                    <div className="text-primaryWhite text-2xl sm:text-4xl lg:text-[40px] font-bold leading-tight mt-1 min-h-[44px] sm:min-h-[52px]">
+                    <div className="text-primaryWhite text-2xl sm:text-4xl lg:text-[38px] font-bold leading-tight mt-1 min-h-[44px] sm:min-h-[52px]">
                         <Typewriter
                             options={{
-                                strings: ["Kornelius Rhesa", "a Full-Stack Developer", "A Teacher at SMA Santa Angela"],
+                                strings: [
+                                    "Kornelius Rhesa",
+                                    "an Informatics Teacher",
+                                    "an IT Coach",
+                                    "a Fullstack Dev",
+                                ],
                                 autoStart: true,
                                 loop: true,
                                 pauseFor: 2000,
@@ -66,8 +71,9 @@ const HeroSection = () => {
                     </div>
                 </div>
 
-                <p className="text-secondaryWhite max-w-md text-sm sm:text-base leading-relaxed mt-5">
-                    For me, coding is the poetry of logic and creativity.
+                <p className="text-secondaryWhite max-w-lg text-sm sm:text-base leading-relaxed mt-5">
+                    Teaching logic and programming in high school, mentoring students to win IT
+                    competitions, and continuously building digital products.
                 </p>
 
                 {/* Primary & Secondary CTAs */}
@@ -86,7 +92,7 @@ const HeroSection = () => {
                         href="/blog"
                         className="py-2.5 px-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-surface text-primaryWhite border-2 border-primaryWhite/80 shadow-brutal-sm hover:border-primaryYellow hover:text-primaryYellow hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150"
                     >
-                        Baca Blog
+                        Read Blog
                         <ArrowRight size={16} />
                     </Link>
                 </div>
@@ -127,8 +133,10 @@ const HeroSection = () => {
                     <div className="w-full flex flex-row items-center justify-center gap-2.5 bg-surface border-2 border-primaryWhite px-4 py-2.5 shadow-brutal-yellow">
                         <span className="bg-primaryYellow w-3.5 h-3.5 shrink-0" />
                         <p className="text-secondaryWhite text-xs sm:text-sm">
-                            Currently working as{' '}
-                            <span className="font-bold text-primaryWhite">An Educator</span>
+                            Currently teaching{" "}
+                            <span className="font-bold text-primaryWhite">
+                                High School Informatics &amp; IT Team
+                            </span>
                         </p>
                     </div>
                 </div>

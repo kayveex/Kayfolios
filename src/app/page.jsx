@@ -1,11 +1,15 @@
 import Navbar from "./components/navbar";
 import HeroSection from "./components/herosection";
 import QuotesSection from "./components/quotessection";
+import TeachingSection from "./components/teachingsection";
+import MomentsSection from "./components/momentssection";
 import ProjectSection from "./components/projectsection";
 import LatestPostsSection from "./components/latestpostssection";
 import SkillSection from "./components/skillsection";
 import ContactSection from "./components/contactsection";
 import Footer from "./components/small/footer";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
     return (
@@ -14,6 +18,8 @@ export default function Home() {
             <main className="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
                 <HeroSection />
                 <QuotesSection />
+                <TeachingSection />
+                <MomentsSection />
                 <ProjectSection />
                 <LatestPostsSection />
                 <SkillSection />

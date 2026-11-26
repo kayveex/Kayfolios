@@ -3,6 +3,10 @@ import Title from "./small/title";
 
 const SKILL_GROUPS = [
     {
+        category: "Teaching & Curriculum",
+        items: ["High School Informatics", "Python Basics", "Computational Thinking", "IT Contest Coaching"],
+    },
+    {
         category: "Web Development",
         items: ["PHP", "JavaScript", "Laravel", "Node.js", "React.js", "Next.js"],
     },
@@ -16,15 +20,11 @@ const SKILL_GROUPS = [
     },
     {
         category: "Database Design",
-        items: ["MySQL", "XAMPP", "phpMyAdmin", "Draw.io"],
+        items: ["MySQL", "PostgreSQL", "XAMPP", "phpMyAdmin", "Draw.io"],
     },
     {
-        category: "Frontend & UI",
-        items: ["HTML", "CSS", "Tailwind CSS", "Bootstrap 5"],
-    },
-    {
-        category: "Hosting & Deploy",
-        items: ["cPanel", "Netlify", "Vercel"],
+        category: "Frontend & Hosting",
+        items: ["HTML", "CSS", "Tailwind CSS", "Vercel", "Netlify", "cPanel"],
     },
 ];
 

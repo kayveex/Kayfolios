@@ -4,9 +4,9 @@ import { ArrowRight, Calendar, Clock } from "@phosphor-icons/react/dist/ssr";
 
 const BlogCard = ({ post }) => {
     const formattedDate = post.date
-        ? new Date(post.date).toLocaleDateString("id-ID", {
-              day: "numeric",
+        ? new Date(post.date).toLocaleDateString("en-US", {
               month: "short",
+              day: "numeric",
               year: "numeric",
           })
         : "";
@@ -77,7 +77,7 @@ const BlogCard = ({ post }) => {
                         href={`/blog/${post.slug}`}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-primaryYellow hover:underline shrink-0"
                     >
-                        Baca
+                        Read
                         <ArrowRight size={14} />
                     </Link>
                 </div>

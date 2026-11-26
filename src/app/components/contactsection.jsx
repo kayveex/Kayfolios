@@ -9,8 +9,9 @@ const ContactSection = () => {
             <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="w-full lg:w-1/2">
                     <p className="text-secondaryWhite text-sm sm:text-base leading-relaxed max-w-lg">
-                        I&apos;m interested in freelance opportunities and interesting collaborations.
-                        However, if you have other requests or questions, don&apos;t hesitate to reach out.
+                        Open to collaborations in tech education, IT coaching or workshops, as well
+                        as web development projects. Don&apos;t hesitate to reach out via the
+                        contacts here.
                     </p>
                 </div>
 

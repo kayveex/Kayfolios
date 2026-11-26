@@ -10,7 +10,7 @@ const Footer = () => {
                         <span className="text-primaryYellow">#</span> Kayfolios
                     </p>
                     <p className="text-xs text-secondaryWhite">
-                        Built by Kornelius Rhesa — Notes on code &amp; product.
+                        Kornelius Rhesa, S.Pd. — High School Informatics Teacher &amp; Web Developer.
                     </p>
                 </div>
 

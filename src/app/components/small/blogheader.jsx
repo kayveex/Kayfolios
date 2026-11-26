@@ -3,9 +3,9 @@ import { ArrowLeft, Calendar, Clock, User } from "@phosphor-icons/react/dist/ssr
 
 const BlogHeader = ({ title, date, tags, readTime }) => {
     const formattedDate = date
-        ? new Date(date).toLocaleDateString("id-ID", {
-              day: "numeric",
+        ? new Date(date).toLocaleDateString("en-US", {
               month: "long",
+              day: "numeric",
               year: "numeric",
           })
         : "";
@@ -19,7 +19,7 @@ const BlogHeader = ({ title, date, tags, readTime }) => {
                     className="inline-flex items-center gap-2 text-xs font-semibold text-primaryWhite bg-surface border-2 border-primaryWhite/60 px-3 py-1.5 shadow-brutal-sm hover:border-primaryYellow hover:text-primaryYellow transition-colors duration-150"
                 >
                     <ArrowLeft size={14} />
-                    Kembali ke Blog
+                    Back to Blog
                 </Link>
 
                 <span className="text-xs text-secondaryWhite hidden sm:inline">

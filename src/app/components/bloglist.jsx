@@ -10,7 +10,7 @@ const BlogList = ({ posts, tags }) => {
     const [selectedTag, setSelectedTag] = useState("all");
     const [searchQuery, setSearchQuery] = useState("");
 
-    // Baca query ?tag= dari URL di client agar /blog tetap static-generated
+    // Read ?tag= on client so /blog stays fast
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const tagParam = params.get("tag");
@@ -47,11 +47,11 @@ const BlogList = ({ posts, tags }) => {
         return (
             <div className="border-2 border-primaryWhite/40 bg-surface p-12 text-center shadow-brutal">
                 <p className="text-primaryWhite font-semibold text-base">
-                    Belum ada artikel yang dipublikasikan.
+                    No articles published yet.
                 </p>
                 <p className="text-secondaryWhite text-sm mt-2">
-                    Tambahkan file <code className="text-primaryYellow">.mdx</code> di{" "}
-                    <code className="text-primaryYellow">src/content/posts/</code> untuk memulai.
+                    Head to <code className="text-primaryYellow">/admin</code> to write your first
+                    post.
                 </p>
             </div>
         );
@@ -72,15 +72,15 @@ const BlogList = ({ posts, tags }) => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Cari judul, topik, atau #tag..."
-                            aria-label="Cari artikel"
+                            placeholder="Search by title, topic, or #tag..."
+                            aria-label="Search articles"
                             className="w-full bg-surfaceDark text-primaryWhite placeholder:text-secondaryWhite/70 text-xs sm:text-sm pl-9 pr-9 py-2.5 border-2 border-primaryWhite/40 focus:border-primaryYellow focus:outline-none transition-colors"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery("")}
-                                aria-label="Hapus pencarian"
+                                aria-label="Clear search"
                                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-secondaryWhite hover:text-primaryYellow"
                             >
                                 <X size={15} />
@@ -89,8 +89,8 @@ const BlogList = ({ posts, tags }) => {
                     </div>
 
                     <span className="text-xs text-secondaryWhite shrink-0">
-                        Menampilkan <strong className="text-primaryYellow">{filteredPosts.length}</strong>{" "}
-                        dari {posts.length} artikel
+                        Showing <strong className="text-primaryYellow">{filteredPosts.length}</strong>{" "}
+                        of {posts.length} {posts.length === 1 ? "article" : "articles"}
                     </span>
                 </div>
 
@@ -156,7 +156,7 @@ const BlogList = ({ posts, tags }) => {
                         <div className="flex flex-col gap-3">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-[11px] font-bold uppercase tracking-wider bg-primaryYellow text-background px-2.5 py-0.5">
-                                    Terbaru
+                                    Latest
                                 </span>
                                 {featuredPost.tags.map((tag) => (
                                     <span
@@ -183,9 +183,9 @@ const BlogList = ({ posts, tags }) => {
                             <div className="flex flex-wrap items-center gap-4 text-xs text-secondaryWhite">
                                 <span className="inline-flex items-center gap-1.5">
                                     <Calendar size={14} className="text-primaryYellow" />
-                                    {new Date(featuredPost.date).toLocaleDateString("id-ID", {
+                                    {new Date(featuredPost.date).toLocaleDateString("en-US", {
+                                        month: "short",
                                         day: "numeric",
-                                        month: "long",
                                         year: "numeric",
                                     })}
                                 </span>
@@ -201,7 +201,7 @@ const BlogList = ({ posts, tags }) => {
                                 href={`/blog/${featuredPost.slug}`}
                                 className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-primaryYellow text-background px-4 py-2 border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150"
                             >
-                                Baca Artikel
+                                Read Article
                                 <ArrowRight size={15} weight="bold" />
                             </Link>
                         </div>
@@ -213,14 +213,14 @@ const BlogList = ({ posts, tags }) => {
             {filteredPosts.length === 0 ? (
                 <div className="border-2 border-primaryWhite/30 bg-surface p-10 text-center flex flex-col items-center gap-4">
                     <p className="text-primaryWhite text-sm sm:text-base font-medium">
-                        Tidak ada artikel yang cocok dengan filter saat ini.
+                        No articles match the current filter.
                     </p>
                     <button
                         type="button"
                         onClick={resetFilters}
                         className="text-xs font-bold bg-primaryYellow text-background px-4 py-2 border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150"
                     >
-                        Reset Filter
+                        Reset Filters
                     </button>
                 </div>
             ) : (
