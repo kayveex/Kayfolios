@@ -8,28 +8,28 @@ export const TEACHING_EXPERIENCES = [
     {
         id: "guru-informatika",
         role: "High School Informatics Teacher",
-        institution: "[Your High School Name]",
-        period: "[Start Year] — Present",
+        institution: "SMA Santa Angela Bandung",
+        period: "2025 — Present",
         badge: "Active Teaching",
         description:
-            "[Placeholder] Teaching Informatics for grades X–XII (Kurikulum Merdeka), guiding students from computational thinking fundamentals to building practical Python and web applications.",
+            "Teaching Informatics for grades X, XI, and XII (Kurikulum Merdeka), guiding students from computational thinking fundamentals to building practical Python, IoTs and web applications.",
         highlights: [
             "Algorithms & Python Programming",
-            "Web Development (HTML/CSS/JS)",
+            "Web Development (HTML/CSS/JS, PHP)",
+            "Internet of Things (IoT)",
             "Databases & Information Systems",
-            "Digital Literacy & AI Ethics",
+            "Digital Literacy & AI Literacy",
         ],
     },
     {
         id: "pembina-lomba",
-        role: "IT Club & Competition Coach",
-        institution: "[School IT Club / Team Name]",
-        period: "[Start Year] — Present",
+        role: "IT Competition Coach",
+        institution: "SMA Santa Angela Bandung",
+        period: "2025 — Present",
         badge: "Mentor & Coach",
         description:
-            "[Placeholder] Mentoring students to prepare for city, provincial, and national tech competitions — from idea brainstorming and coding practice to pitch deck rehearsals.",
+            "Mentoring students to prepare for city, provincial, and national tech competitions — from idea brainstorming and coding practice to pitch deck rehearsals.",
         highlights: [
-            "OSN Informatics Coaching",
             "Web Design & UI/UX Contests",
             "Student Hackathons & Tech Papers",
             "Student Project Mentoring",
