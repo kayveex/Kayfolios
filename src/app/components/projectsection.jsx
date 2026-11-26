@@ -1,35 +1,32 @@
-"use client";
-import Title from './small/title';
-import ProjectCard from './small/projectcard';
-import { useEffect, useState } from 'react';
+import fs from "fs";
+import path from "path";
+import Title from "./small/title";
+import ProjectCard from "./small/projectcard";
 
+function getProjects() {
+    const filePath = path.join(process.cwd(), "public/data-static/projects.json");
+    const raw = fs.readFileSync(filePath, "utf8");
+    return JSON.parse(raw);
+}
 
 const ProjectSection = () => {
-    
-
-    const [data, setData] = useState([]);
-
-    useEffect(() => {
-        fetch('/data-static/projects.json')
-            .then(res => res.json())
-            .then(data => setData(data));
-    }, []);
-    
+    const projects = getProjects();
 
     return (
-        <>
-            <Title titleName="Top Projects" model={2} />
-            <section className='py-8'>
-                <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
-                    {data.map((project,index) => {
-                        return <ProjectCard key={index} projectData={project} />
-                    })}
-                </div>
-            </section>
-        
-        </>
+        <section id="projects_sec" className="py-12 scroll-mt-20">
+            <Title
+                titleName="Top Projects"
+                model={2}
+                href="https://github.com/kayveex?tab=repositories"
+                linkLabel="View All"
+            />
+            <div className="pt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {projects.map((project) => (
+                    <ProjectCard key={project.id} projectData={project} />
+                ))}
+            </div>
+        </section>
     );
-
-}
+};
 
 export default ProjectSection;

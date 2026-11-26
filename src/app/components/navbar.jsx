@@ -2,112 +2,106 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState, useEffect } from "react";
 import { List, X } from "@phosphor-icons/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NAV_LINKS = [
+    { href: "/#home_sec", label: "home" },
+    { href: "/#projects_sec", label: "projects" },
+    { href: "/#skills_sec", label: "skills" },
+    { href: "/#contact_sec", label: "contact" },
+    { href: "/blog", label: "blog", isBlog: true },
+];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const pathname = usePathname();
 
-    // Detect scroll to add shadow to the navbar
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
+            setScrolled(window.scrollY > 24);
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-    };
+    const toggleMenu = () => setIsOpen((prev) => !prev);
+    const closeMenu = () => setIsOpen(false);
 
-    // Function to close the menu
-    const closeMenu = () => {
-        setIsOpen(false);
-    };
+    const isBlogActive = pathname?.startsWith("/blog");
 
     return (
-        <section
-            className={`${
-                scrolled ? "shadow-lg bg-opacity-90 backdrop-blur-md" : ""
-            } flex flex-row w-full h-[75px] py-12 px-20 items-center sticky top-0 z-50 transition-shadow duration-300`}
+        <header
+            className={`sticky top-0 z-50 w-full bg-background transition-colors duration-150 ${
+                scrolled ? "border-b-2 border-primaryYellow" : "border-b border-primaryWhite/10"
+            }`}
         >
-            {/* Logo Section */}
-            <div className="flex flex-col w-1/2">
-                <img className="w-[120px]" src="/assets/upscaledkay.png" alt="kaylogo" />
-            </div>
+            <nav className="flex flex-row w-full max-w-7xl mx-auto h-[72px] px-6 md:px-12 lg:px-20 items-center justify-between">
+                {/* Logo Section */}
+                <Link href="/" className="shrink-0 focus:outline-none">
+                    <img className="w-[115px] h-auto" src="/assets/upscaledkay.png" alt="kaylogo" />
+                </Link>
 
-            {/* Desktop Menu */}
-            <div className="hidden md:flex flex-col w-1/2">
-                <div className="flex flex-row gap-4 justify-end">
-                    <a href="#home_sec">
-                        <span className="text-primaryWhite hover:text-secondaryWhite">
-                            <span className="px-2 text-primaryYellow">#</span>home
-                        </span>
-                    </a>
-                    <a href="#quotes_sec">
-                        <span className="text-primaryWhite hover:text-secondaryWhite">
-                            <span className="px-2 text-primaryYellow">#</span>projects
-                        </span>
-                    </a>
-                    <a href="#skills_sec">
-                        <span className="text-primaryWhite hover:text-secondaryWhite">
-                            <span className="px-2 text-primaryYellow">#</span>skills
-                        </span>
-                    </a>
-                    <a href="#contact_sec">
-                        <span className="text-primaryWhite hover:text-secondaryWhite">
-                            <span className="px-2 text-primaryYellow">#</span>contact
-                        </span>
-                    </a>
+                {/* Desktop Menu */}
+                <div className="hidden md:flex flex-row items-center gap-6">
+                    {NAV_LINKS.map((item) => {
+                        const active = item.isBlog ? isBlogActive : pathname === "/" && item.label === "home";
+                        return (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                className={`text-sm transition-colors duration-150 ${
+                                    active
+                                        ? "text-primaryYellow font-semibold"
+                                        : "text-primaryWhite hover:text-primaryYellow"
+                                }`}
+                            >
+                                <span className="text-primaryYellow mr-1">#</span>
+                                {item.label}
+                            </Link>
+                        );
+                    })}
                 </div>
-            </div>
 
-            {/* Hamburger Menu for Mobile */}
-            <div className="md:hidden flex flex-col w-1/2 items-end relative z-50">
-                <button onClick={toggleMenu} aria-label="Toggle Menu">
-                    {isOpen ? (
-                        <X size={32} className="text-primaryWhite" />
-                    ) : (
-                        <List size={32} className="text-primaryWhite" />
-                    )}
-                </button>
-            </div>
+                {/* Hamburger Menu for Mobile */}
+                <div className="md:hidden flex items-center relative z-50">
+                    <button
+                        onClick={toggleMenu}
+                        aria-label="Toggle Menu"
+                        className="p-1.5 border border-primaryWhite/30 hover:border-primaryYellow text-primaryWhite"
+                    >
+                        {isOpen ? <X size={24} /> : <List size={24} />}
+                    </button>
+                </div>
+            </nav>
 
             {/* Off-canvas Menu for Mobile */}
-            <div
-                className={`fixed top-0 left-0 w-full h-screen bg-black bg-opacity-90 z-40 transition-transform transform ${
-                    isOpen ? "translate-x-0" : "-translate-x-full"
-                }`}
-            >
-                <div className="flex flex-col items-center justify-center h-full space-y-6">
-                    <a href="#home_sec" onClick={closeMenu}>
-                        <span className="text-primaryWhite hover:text-secondaryWhite text-2xl">
-                            <span className="px-2 text-primaryYellow">#</span>home
-                        </span>
-                    </a>
-                    <a href="#quotes_sec" onClick={closeMenu}>
-                        <span className="text-primaryWhite hover:text-secondaryWhite text-2xl">
-                            <span className="px-2 text-primaryYellow">#</span>projects
-                        </span>
-                    </a>
-                    <a href="#skills_sec" onClick={closeMenu}>
-                        <span className="text-primaryWhite hover:text-secondaryWhite text-2xl">
-                            <span className="px-2 text-primaryYellow">#</span>skills
-                        </span>
-                    </a>
-                    <a href="#contact_sec" onClick={closeMenu}>
-                        <span className="text-primaryWhite hover:text-secondaryWhite text-2xl">
-                            <span className="px-2 text-primaryYellow">#</span>contact
-                        </span>
-                    </a>
+            {isOpen && (
+                <div className="fixed inset-0 top-[72px] bg-background border-t-2 border-primaryYellow z-40 md:hidden">
+                    <div className="flex flex-col items-start px-8 py-10 space-y-6">
+                        {NAV_LINKS.map((item) => {
+                            const active = item.isBlog && isBlogActive;
+                            return (
+                                <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    onClick={closeMenu}
+                                    className={`text-xl ${
+                                        active ? "text-primaryYellow font-bold" : "text-primaryWhite hover:text-primaryYellow"
+                                    }`}
+                                >
+                                    <span className="text-primaryYellow mr-2">#</span>
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </div>
                 </div>
-            </div>
-        </section>
+            )}
+        </header>
     );
 };
 

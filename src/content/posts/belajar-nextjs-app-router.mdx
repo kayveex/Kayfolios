@@ -1,0 +1,75 @@
+---
+title: "Belajar Next.js App Router dari Nol"
+date: "2024-11-20"
+tags: ["nextjs", "react", "web-dev"]
+excerpt: "Panduan singkat memahami perbedaan Pages Router vs App Router di Next.js 14, dan kapan harus pakai yang mana."
+coverImage: "/assets/FoodBless.png"
+readTime: "7 menit baca"
+---
+
+## Apa itu App Router?
+
+Next.js 13 memperkenalkan **App Router** sebagai pendekatan baru untuk routing. Berbeda dari Pages Router yang sudah ada sebelumnya, App Router dibangun di atas **React Server Components (RSC)**.
+
+---
+
+## Perbedaan Utama: Pages Router vs App Router
+
+| Fitur | Pages Router | App Router |
+|-------|-------------|------------|
+| Folder | `pages/` | `app/` |
+| Default component | Client Component | Server Component |
+| Data fetching | `getServerSideProps`, `getStaticProps` | `async/await` langsung di komponen |
+| Layout | `_app.js` | `layout.js` |
+| Loading state | Manual | `loading.js` built-in |
+
+---
+
+## Server Component vs Client Component
+
+Ini adalah konsep paling penting di App Router.
+
+### Server Component (default)
+- Render di server, HTML dikirim ke browser
+- Bisa langsung pakai `fs`, database, env secret
+- **Tidak bisa** pakai `useState`, `useEffect`, event handler
+
+```jsx
+// app/blog/page.jsx — Server Component
+import { getAllPosts } from '@/lib/posts';
+
+export default async function BlogPage() {
+    const posts = await getAllPosts(); // langsung baca file, tanpa fetch!
+    return <div>{posts.map(p => <div key={p.slug}>{p.title}</div>)}</div>;
+}
+```
+
+### Client Component
+- Tambahkan `"use client"` di baris pertama
+- Bisa pakai hooks React dan event browser
+
+```jsx
+"use client";
+import { useState } from 'react';
+
+export default function SearchBar() {
+    const [query, setQuery] = useState('');
+    return <input value={query} onChange={e => setQuery(e.target.value)} />;
+}
+```
+
+---
+
+## Tips: Kapan Pakai Client Component?
+
+Pakai `"use client"` **hanya kalau** kamu butuh:
+- `useState`, `useReducer`, `useEffect`
+- Event listeners (`onClick`, `onChange`, dll.)
+- Browser-only APIs (`window`, `localStorage`, dll.)
+- Library yang belum support RSC (seperti `typewriter-effect`)
+
+Kalau tidak butuh salah satu di atas → tetap pakai Server Component. Lebih ringan, lebih cepat, lebih SEO-friendly.
+
+---
+
+Semoga membantu! Kalau ada pertanyaan, hubungi aku di Discord: **inikayoo** 🙌

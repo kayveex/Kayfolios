@@ -16,7 +16,11 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet" />
         <link rel="icon" href="/Logo_kay.png" />
       </head>
-      <body style={{ fontFamily: 'Fira Code, monospace' }} suppressHydrationWarning={true}>
+      <body
+        style={{ fontFamily: "Fira Code, monospace" }}
+        className="bg-background text-primaryWhite antialiased selection:bg-primaryYellow selection:text-background"
+        suppressHydrationWarning={true}
+      >
         {children}
         <PrelineScript />
       </body>

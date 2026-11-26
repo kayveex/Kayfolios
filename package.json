@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.7",
+    "@tailwindcss/typography": "^0.5.20",
+    "gray-matter": "^4.0.3",
     "kayfolios": "file:",
     "next": "14.2.5",
+    "next-mdx-remote": "^6.0.0",
     "preline": "^2.4.1",
     "react": "^18",
     "react-dom": "^18",

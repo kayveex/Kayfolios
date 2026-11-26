@@ -1,40 +1,57 @@
-/* eslint-disable @next/next/no-img-element */
-"use client";
-
-import { CaretRight } from "@phosphor-icons/react";
+import Image from "next/image";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 
 const ProjectCard = ({ projectData }) => {
+    const technologies = Array.isArray(projectData.technologies) ? projectData.technologies : [];
 
     return (
-        <>
-        <div className="flex flex-col bg-transparent border hover:scale-110 min-h-full shadow-sm border-primaryWhite ">
-            <img
-                className="w-full h-[300px] object-cover"
-                src={projectData.image}
-                alt="Card Image"
-            />
-            <div className="p-4 md:p-5">
-                <h3 className="text-lg font-semibold text-primaryWhite">
-                {projectData.name}
+        <article className="flex flex-col bg-surface border-2 border-primaryWhite/80 shadow-brutal hover:border-primaryYellow hover:shadow-brutal-yellow hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 group">
+            <div className="relative w-full aspect-video overflow-hidden border-b-2 border-primaryWhite/80 group-hover:border-primaryYellow bg-surfaceDark">
+                <Image
+                    src={projectData.image}
+                    alt={projectData.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover"
+                />
+            </div>
+
+            <div className="flex flex-col p-5 gap-3 flex-1">
+                {technologies.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                        {technologies.map((tech) => (
+                            <span
+                                key={tech}
+                                className="text-[11px] font-medium text-primaryYellow bg-surfaceDark border border-primaryYellow/60 px-2 py-0.5"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+                )}
+
+                <h3 className="text-lg font-bold text-primaryWhite leading-snug group-hover:text-primaryYellow transition-colors duration-150">
+                    {projectData.name}
                 </h3>
-                <p className="mt-1 text-sm text-secondaryWhite">
+
+                <p className="text-xs sm:text-sm text-secondaryWhite leading-relaxed flex-1">
                     {projectData.description}
                 </p>
-                <a
-                className="mt-2 py-2 px-3 inline-flex justify-center items-center gap-x-2 text-sm font-medium border border-primaryYellow bg-transparent text-primaryWhite  disabled:opacity-50 disabled:pointer-events-none"
-                href={projectData.url}
-                >
-                Check Repo
-                <CaretRight size={24} />
-                </a>
+
+                <div className="pt-3 mt-auto border-t border-primaryWhite/15">
+                    <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={projectData.url}
+                        className="py-2 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold border-2 border-primaryYellow text-primaryWhite hover:bg-primaryYellow hover:text-background transition-colors duration-150"
+                    >
+                        Check Repo
+                        <CaretRight size={16} weight="bold" />
+                    </a>
+                </div>
             </div>
-        </div>
-
-            
-
-        </>
+        </article>
     );
-
-}
+};
 
 export default ProjectCard;

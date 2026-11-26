@@ -2,12 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
 
 /* Custom Gradient Orange */
 .gradient-orange {
   background: linear-gradient(180deg, #FFA841 7.14%, #FFDE94 36.23%);
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
+/* Subtle custom scrollbar matching theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #21252B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4B5263;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFA841;
+}
+
+/* Clean prose tweaks for MDX articles */
+.prose-kayfolios pre {
+  background-color: #1B1E23 !important;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0px 0px rgba(255, 168, 65, 0.35);
+}
+
+.prose-kayfolios pre code {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.prose-kayfolios :not(pre) > code {
+  background-color: #1B1E23;
+  color: #FFA841;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-weight: 500;
+}
+
+.prose-kayfolios :not(pre) > code::before,
+.prose-kayfolios :not(pre) > code::after {
+  content: "" !important;
+}
+
+.prose-kayfolios table {
+  border-collapse: collapse;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.prose-kayfolios th {
+  background-color: #21252B;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.65rem 0.9rem;
+}
+
+.prose-kayfolios td {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.65rem 0.9rem;
+}

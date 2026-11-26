@@ -2,22 +2,24 @@ import Navbar from "./components/navbar";
 import HeroSection from "./components/herosection";
 import QuotesSection from "./components/quotessection";
 import ProjectSection from "./components/projectsection";
+import LatestPostsSection from "./components/latestpostssection";
 import SkillSection from "./components/skillsection";
 import ContactSection from "./components/contactsection";
-
+import Footer from "./components/small/footer";
 
 export default function Home() {
-  return (
-    <main className="bg-background w-full h-full">
-      <Navbar  />
-      <div className="px-20 w-full h-full">
-        <HeroSection />
-        <QuotesSection />
-        <ProjectSection />
-        <SkillSection />
-        <ContactSection />  
-      </div>
-
-    </main>
-  );
+    return (
+        <div className="bg-background min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+                <HeroSection />
+                <QuotesSection />
+                <ProjectSection />
+                <LatestPostsSection />
+                <SkillSection />
+                <ContactSection />
+            </main>
+            <Footer />
+        </div>
+    );
 }

@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+
+const Footer = () => {
+    return (
+        <footer className="border-t-2 border-primaryWhite/20 bg-surface mt-16">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex flex-col gap-1">
+                    <p className="text-sm text-primaryWhite font-semibold">
+                        <span className="text-primaryYellow">#</span> Kayfolios
+                    </p>
+                    <p className="text-xs text-secondaryWhite">
+                        Built by Kornelius Rhesa — Notes on code &amp; product.
+                    </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-5 text-xs text-secondaryWhite">
+                    <Link href="/" className="hover:text-primaryYellow transition-colors">
+                        /home
+                    </Link>
+                    <Link href="/blog" className="hover:text-primaryYellow transition-colors">
+                        /blog
+                    </Link>
+                    <a
+                        href="https://github.com/kayveex"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                        className="hover:text-primaryYellow transition-colors inline-flex items-center gap-1"
+                    >
+                        <GithubLogo size={16} weight="fill" />
+                        GitHub
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/kornelius-rhesa/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        className="hover:text-primaryYellow transition-colors inline-flex items-center gap-1"
+                    >
+                        <LinkedinLogo size={16} weight="fill" />
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;

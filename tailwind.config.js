@@ -15,13 +15,22 @@ module.exports = {
       },
       colors: {
         background: "#282C33",
+        surface: "#21252B",
+        surfaceDark: "#1B1E23",
         primaryYellow: "#FFA841",
         primaryWhite: "#FFFFFF",
         secondaryWhite: "#ABB2BF",
-      }
+      },
+      boxShadow: {
+        brutal: "4px 4px 0px 0px #FFFFFF",
+        "brutal-yellow": "4px 4px 0px 0px #FFA841",
+        "brutal-lg": "6px 6px 0px 0px #FFA841",
+        "brutal-sm": "3px 3px 0px 0px #FFFFFF",
+      },
     },
   },
   plugins: [
     require("preline/plugin"),
+    require("@tailwindcss/typography"),
   ],
 };
