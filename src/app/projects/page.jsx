@@ -4,6 +4,8 @@ import { getAllProjects } from "@/lib/projects";
 import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import ProjectsList from "@/app/components/projectslist";
+import MaintenanceView from "@/app/components/MaintenanceView";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,11 @@ export const metadata = {
 };
 
 export default async function ProjectsPage() {
+    const maintenance = await getMaintenanceConfig();
+    if (maintenance.enabled) {
+        return <MaintenanceView message={maintenance.message} />;
+    }
+
     const projects = await getAllProjects();
 
     return (

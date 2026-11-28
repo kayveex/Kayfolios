@@ -4,6 +4,8 @@ import { getAllCertificates, getCertificateCategories } from "@/lib/certificates
 import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import CertificatesList from "@/app/components/certificateslist";
+import MaintenanceView from "@/app/components/MaintenanceView";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,11 @@ export const metadata = {
 };
 
 export default async function CertificatesPage({ searchParams }) {
+    const maintenance = await getMaintenanceConfig();
+    if (maintenance.enabled) {
+        return <MaintenanceView message={maintenance.message} />;
+    }
+
     const certificates = await getAllCertificates();
     const categories = getCertificateCategories(certificates);
     const initialCategory =

@@ -5,6 +5,7 @@ import { getAllProjects } from "@/lib/projects";
 import { getAllSchoolEvents } from "@/lib/schoolEvents";
 import { getAllCompetitionWins } from "@/lib/competitions";
 import { getAllCertificates } from "@/lib/certificates";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 import AdminDashboard from "@/app/components/admin/AdminDashboard";
 
 export const dynamic = "force-dynamic";
@@ -18,14 +19,21 @@ export default async function AdminPage() {
         redirect("/admin/login");
     }
 
-    const [posts, projects, schoolEvents, competitionWins, certificates] =
-        await Promise.all([
-            getAllPosts({ includeDrafts: true }),
-            getAllProjects(),
-            getAllSchoolEvents(),
-            getAllCompetitionWins(),
-            getAllCertificates(),
-        ]);
+    const [
+        posts,
+        projects,
+        schoolEvents,
+        competitionWins,
+        certificates,
+        maintenanceConfig,
+    ] = await Promise.all([
+        getAllPosts({ includeDrafts: true }),
+        getAllProjects(),
+        getAllSchoolEvents(),
+        getAllCompetitionWins(),
+        getAllCertificates(),
+        getMaintenanceConfig(),
+    ]);
     return (
         <AdminDashboard
             initialPosts={posts}
@@ -33,6 +41,7 @@ export default async function AdminPage() {
             initialSchoolEvents={schoolEvents}
             initialCompetitionWins={competitionWins}
             initialCertificates={certificates}
+            initialMaintenance={maintenanceConfig}
         />
     );
 }

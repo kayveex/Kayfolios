@@ -4,7 +4,7 @@ import Title from "./small/title";
 const SKILL_GROUPS = [
     {
         category: "Teaching & Curriculum",
-        items: ["High School Informatics", "Python Basics", "Computational Thinking", "IT Contest Coaching"],
+        items: ["High School Informatics", "Python Basics", "Computational Thinking", "IT Competition Coach"],
     },
     {
         category: "Web Development",

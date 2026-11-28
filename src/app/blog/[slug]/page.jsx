@@ -6,6 +6,8 @@ import { getAdjacentPosts, getPostBySlug } from "@/lib/posts";
 import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import BlogHeader from "@/app/components/small/blogheader";
+import MaintenanceView from "@/app/components/MaintenanceView";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,11 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function BlogPostPage({ params }) {
+    const maintenance = await getMaintenanceConfig();
+    if (maintenance.enabled) {
+        return <MaintenanceView message={maintenance.message} />;
+    }
+
     const post = await getPostBySlug(params.slug);
     if (!post) {
         notFound();

@@ -2,6 +2,8 @@ import { getAllPosts, getAllTags } from "@/lib/posts";
 import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import BlogList from "@/app/components/bloglist";
+import MaintenanceView from "@/app/components/MaintenanceView";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +14,11 @@ export const metadata = {
 };
 
 export default async function BlogPage() {
+    const maintenance = await getMaintenanceConfig();
+    if (maintenance.enabled) {
+        return <MaintenanceView message={maintenance.message} />;
+    }
+
     const posts = await getAllPosts();
     const tags = await getAllTags(posts);
 

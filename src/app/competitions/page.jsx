@@ -4,6 +4,8 @@ import { getAllCompetitionWins } from "@/lib/competitions";
 import Navbar from "@/app/components/navbar";
 import Footer from "@/app/components/small/footer";
 import CompetitionsList from "@/app/components/competitionslist";
+import MaintenanceView from "@/app/components/MaintenanceView";
+import { getMaintenanceConfig } from "@/lib/maintenance";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,11 @@ export const metadata = {
 };
 
 export default async function CompetitionsPage({ searchParams }) {
+    const maintenance = await getMaintenanceConfig();
+    if (maintenance.enabled) {
+        return <MaintenanceView message={maintenance.message} />;
+    }
+
     const wins = await getAllCompetitionWins();
     const parsedWinId = Number(searchParams?.win);
     const initialWinId =

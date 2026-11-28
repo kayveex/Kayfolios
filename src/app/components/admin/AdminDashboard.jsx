@@ -17,6 +17,7 @@ import {
     SignOut,
     Trash,
     Trophy,
+    Wrench,
 } from "@phosphor-icons/react";
 import ProjectsManager from "./ProjectsManager";
 import SchoolEventsManager from "./SchoolEventsManager";
@@ -29,6 +30,7 @@ const AdminDashboard = ({
     initialSchoolEvents = [],
     initialCompetitionWins = [],
     initialCertificates = [],
+    initialMaintenance = { enabled: false, message: "" },
 }) => {
     const router = useRouter();
     const [activeSection, setActiveSection] = useState("posts"); // 'posts' | 'projects' | 'events' | 'wins' | 'certs'
@@ -37,6 +39,14 @@ const AdminDashboard = ({
     const [schoolEvents, setSchoolEvents] = useState(initialSchoolEvents);
     const [competitionWins, setCompetitionWins] = useState(initialCompetitionWins);
     const [certificates, setCertificates] = useState(initialCertificates);
+    const [maintenanceEnabled, setMaintenanceEnabled] = useState(
+        Boolean(initialMaintenance?.enabled)
+    );
+    const [maintenanceMessage, setMaintenanceMessage] = useState(
+        initialMaintenance?.message || ""
+    );
+    const [maintenanceBusy, setMaintenanceBusy] = useState(false);
+    const [maintenanceSaved, setMaintenanceSaved] = useState(false);
     const [filterStatus, setFilterStatus] = useState("all"); // 'all' | 'published' | 'draft'
     const [searchQuery, setSearchQuery] = useState("");
     const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -107,8 +117,68 @@ const AdminDashboard = ({
         router.refresh();
     };
 
+    const handleToggleMaintenance = async () => {
+        setMaintenanceBusy(true);
+        setMaintenanceSaved(false);
+        try {
+            const res = await fetch("/api/admin/maintenance", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ enabled: !maintenanceEnabled }),
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setMaintenanceEnabled(Boolean(data.enabled));
+                setMaintenanceMessage(data.message || "");
+                router.refresh();
+            }
+        } finally {
+            setMaintenanceBusy(false);
+        }
+    };
+
+    const handleSaveMaintenanceMessage = async (e) => {
+        e.preventDefault();
+        setMaintenanceBusy(true);
+        setMaintenanceSaved(false);
+        try {
+            const res = await fetch("/api/admin/maintenance", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: maintenanceMessage }),
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setMaintenanceMessage(data.message || "");
+                setMaintenanceSaved(true);
+                router.refresh();
+            }
+        } finally {
+            setMaintenanceBusy(false);
+        }
+    };
+
     return (
         <div className="min-h-screen bg-background flex flex-col">
+            {maintenanceEnabled && (
+                <div className="bg-red-600 text-white px-6 py-2 text-xs font-semibold border-b-2 border-red-400">
+                    <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2">
+                            <Wrench size={15} weight="bold" />
+                            Maintenance Mode is ACTIVE — Public visitors currently see the
+                            maintenance page.
+                        </span>
+                        <button
+                            type="button"
+                            disabled={maintenanceBusy}
+                            onClick={handleToggleMaintenance}
+                            className="px-2.5 py-1 bg-background text-primaryWhite border border-white/40 hover:border-primaryYellow text-[11px] font-bold"
+                        >
+                            Turn Off Now
+                        </button>
+                    </div>
+                </div>
+            )}
             {/* Top Header */}
             <header className="sticky top-0 z-30 bg-surface border-b-2 border-primaryYellow px-6 py-3.5">
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -326,6 +396,72 @@ const AdminDashboard = ({
                             </p>
                         </div>
                     )}
+
+                    <div className="bg-surface border-2 border-primaryWhite/25 p-4 text-xs text-secondaryWhite space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                            <p className="text-primaryWhite font-bold inline-flex items-center gap-1.5">
+                                <Wrench size={14} className="text-primaryYellow" />
+                                Maintenance Mode
+                            </p>
+                            <span
+                                className={`text-[10px] font-bold uppercase px-1.5 py-0.5 border ${
+                                    maintenanceEnabled
+                                        ? "bg-red-600 text-white border-red-400"
+                                        : "bg-surfaceDark text-secondaryWhite border-primaryWhite/30"
+                                }`}
+                            >
+                                {maintenanceEnabled ? "ON" : "OFF"}
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            disabled={maintenanceBusy}
+                            onClick={handleToggleMaintenance}
+                            className={`w-full py-2 px-3 text-xs font-bold border-2 transition-colors disabled:opacity-50 ${
+                                maintenanceEnabled
+                                    ? "bg-red-600 text-white border-red-500 hover:bg-red-700"
+                                    : "bg-surfaceDark text-primaryYellow border-primaryYellow hover:bg-primaryYellow hover:text-background"
+                            }`}
+                        >
+                            {maintenanceEnabled
+                                ? "Disable Maintenance Mode"
+                                : "Enable Maintenance Mode"}
+                        </button>
+
+                        <form
+                            onSubmit={handleSaveMaintenanceMessage}
+                            className="flex flex-col gap-2 pt-1 border-t border-primaryWhite/15"
+                        >
+                            <label className="text-[11px] text-secondaryWhite">
+                                Maintenance Message
+                            </label>
+                            <textarea
+                                rows={2}
+                                value={maintenanceMessage}
+                                onChange={(e) => {
+                                    setMaintenanceMessage(e.target.value);
+                                    setMaintenanceSaved(false);
+                                }}
+                                placeholder="We are currently performing scheduled updates..."
+                                className="w-full bg-surfaceDark text-primaryWhite text-[11px] p-2 border border-primaryWhite/25 focus:border-primaryYellow focus:outline-none resize-y"
+                            />
+                            <div className="flex items-center justify-between gap-2">
+                                <button
+                                    type="submit"
+                                    disabled={maintenanceBusy}
+                                    className="px-2.5 py-1 text-[11px] font-semibold bg-surfaceDark border border-primaryWhite/40 text-primaryWhite hover:border-primaryYellow hover:text-primaryYellow disabled:opacity-50"
+                                >
+                                    Save Message
+                                </button>
+                                {maintenanceSaved && (
+                                    <span className="text-[10px] text-primaryYellow">
+                                        Saved!
+                                    </span>
+                                )}
+                            </div>
+                        </form>
+                    </div>
 
                     <div className="bg-surface border-2 border-primaryWhite/25 p-4 text-xs text-secondaryWhite space-y-1.5">
                         <p className="text-primaryWhite font-bold">Database Connected</p>
