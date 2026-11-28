@@ -53,7 +53,7 @@ export async function POST(request) {
         const excerpt = String(body?.excerpt || "").trim();
         const coverImage = body?.coverImage ? String(body.coverImage).trim() : null;
         const tags = normalizeTags(body?.tags);
-        const readTime = body?.readTime ? String(body.readTime).trim() : estimateReadTime(content);
+        const readTime = estimateReadTime(content);
         const slug = await generateUniqueSlug(body?.slug || title);
 
         let publishedAt = null;

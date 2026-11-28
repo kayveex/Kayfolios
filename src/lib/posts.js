@@ -21,8 +21,8 @@ export const slugifyHeading = slugifyText;
  */
 export function estimateReadTime(htmlContent = "") {
     const plain = htmlContent
-        .replace(/<pre[\s\S]*?<\/pre>/gi, " ")
         .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/gi, " ")
         .replace(/\s+/g, " ")
         .trim();
     const words = plain ? plain.split(" ").length : 0;

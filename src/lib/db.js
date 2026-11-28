@@ -265,6 +265,78 @@ const INITIAL_CERTIFICATES = [
     },
 ];
 
+const INITIAL_HALL_OF_FAME = [
+    {
+        title: "[Placeholder] Sistem E-Voting OSIS Digital",
+        student_name: "Rifqi Pratama",
+        student_class: "XII RPL 1 · Angkatan 2025",
+        student_avatar: "",
+        student_github: "https://github.com",
+        student_linkedin: "",
+        student_instagram: "",
+        category: "WebApp",
+        origin_type: "ClassProject",
+        award_badge: "Best Capstone XII",
+        cover_image: "",
+        summary:
+            "[Placeholder] Aplikasi web pemilihan ketua OSIS real-time dengan sistem token unik per siswa dan rekapitulasi suara otomatis berbasis grafik.",
+        teacher_note:
+            "Salah satu proyek tugas akhir paling matang — arsitektur database-nya rapi dan berhasil diuji coba langsung oleh siswa di kelas.",
+        tech_stack: ["Next.js", "Tailwind CSS", "Supabase"],
+        demo_url: "",
+        repo_url: "",
+        sort_order: 1,
+        is_featured: true,
+        is_published: true,
+    },
+    {
+        title: "[Placeholder] Nusantara Pixel Quest",
+        student_name: "Nadia & Tim Ekskul Game",
+        student_class: "XI RPL 2 · Angkatan 2025",
+        student_avatar: "",
+        student_github: "",
+        student_linkedin: "",
+        student_instagram: "",
+        category: "GameDev",
+        origin_type: "Extracurricular",
+        award_badge: "Featured Showcase",
+        cover_image: "",
+        summary:
+            "[Placeholder] Game platformer 2D bertema cerita rakyat Nusantara yang dibuat sebagai proyek kolaborasi ekstrakurikuler pemrograman game.",
+        teacher_note:
+            "Asset pixel art dan mekanik level-nya dibuat sendiri dari nol. Menunjukkan pemahaman logika state machine yang sangat baik.",
+        tech_stack: ["Godot", "GDScript", "Aseprite"],
+        demo_url: "",
+        repo_url: "",
+        sort_order: 2,
+        is_featured: true,
+        is_published: true,
+    },
+    {
+        title: "[Placeholder] EduTrack: UI/UX Study Planner",
+        student_name: "Salsa Aulia",
+        student_class: "XI DKV / Informatika · 2025",
+        student_avatar: "",
+        student_github: "",
+        student_linkedin: "",
+        student_instagram: "",
+        category: "UIUX",
+        origin_type: "Personal",
+        award_badge: "Top Design",
+        cover_image: "",
+        summary:
+            "[Placeholder] Desain sistem dan prototipe interaktif aplikasi mobile untuk membantu siswa SMA mengatur jadwal belajar dan target ujian.",
+        teacher_note:
+            "Riset user flow-nya sangat detail dan konsistensi komponen di Figma sudah mendekati standar industri.",
+        tech_stack: ["Figma", "Design System", "Prototyping"],
+        demo_url: "",
+        repo_url: "",
+        sort_order: 3,
+        is_featured: true,
+        is_published: true,
+    },
+];
+
 async function initSchema(pool) {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS posts (
@@ -363,6 +435,34 @@ async function initSchema(pool) {
 
         CREATE INDEX IF NOT EXISTS idx_certificates_order
             ON certificates (is_featured, sort_order ASC, id DESC);
+
+        CREATE TABLE IF NOT EXISTS student_hall_of_fame (
+            id SERIAL PRIMARY KEY,
+            title TEXT NOT NULL,
+            student_name TEXT NOT NULL,
+            student_class TEXT NOT NULL DEFAULT '',
+            student_avatar TEXT NOT NULL DEFAULT '',
+            student_github TEXT NOT NULL DEFAULT '',
+            student_linkedin TEXT NOT NULL DEFAULT '',
+            student_instagram TEXT NOT NULL DEFAULT '',
+            category TEXT NOT NULL DEFAULT 'WebApp',
+            origin_type TEXT NOT NULL DEFAULT 'ClassProject',
+            award_badge TEXT NOT NULL DEFAULT '',
+            cover_image TEXT NOT NULL DEFAULT '',
+            summary TEXT NOT NULL DEFAULT '',
+            teacher_note TEXT NOT NULL DEFAULT '',
+            tech_stack TEXT[] NOT NULL DEFAULT '{}',
+            demo_url TEXT NOT NULL DEFAULT '',
+            repo_url TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_featured BOOLEAN NOT NULL DEFAULT true,
+            is_published BOOLEAN NOT NULL DEFAULT true,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_hall_of_fame_order
+            ON student_hall_of_fame (is_published, is_featured, sort_order ASC, id DESC);
 
         CREATE TABLE IF NOT EXISTS blog_media (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -529,6 +629,55 @@ async function initSchema(pool) {
         }
         await pool.query(
             `INSERT INTO app_meta (key, value) VALUES ('initial_certificates_seeded', 'true')
+             ON CONFLICT (key) DO NOTHING`
+        );
+    }
+
+    const hofSeededCheck = await pool.query(
+        `SELECT value FROM app_meta WHERE key = 'initial_hall_of_fame_seeded'`
+    );
+
+    if (hofSeededCheck.rowCount === 0) {
+        const countRes = await pool.query(
+            `SELECT COUNT(*)::int AS total FROM student_hall_of_fame`
+        );
+        if (countRes.rows[0].total === 0) {
+            for (const item of INITIAL_HALL_OF_FAME) {
+                await pool.query(
+                    `INSERT INTO student_hall_of_fame (
+                        title, student_name, student_class, student_avatar,
+                        student_github, student_linkedin, student_instagram,
+                        category, origin_type, award_badge, cover_image,
+                        summary, teacher_note, tech_stack, demo_url, repo_url,
+                        sort_order, is_featured, is_published
+                    )
+                     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)`,
+                    [
+                        item.title,
+                        item.student_name,
+                        item.student_class,
+                        item.student_avatar,
+                        item.student_github,
+                        item.student_linkedin,
+                        item.student_instagram,
+                        item.category,
+                        item.origin_type,
+                        item.award_badge,
+                        item.cover_image,
+                        item.summary,
+                        item.teacher_note,
+                        item.tech_stack,
+                        item.demo_url,
+                        item.repo_url,
+                        item.sort_order,
+                        item.is_featured,
+                        item.is_published,
+                    ]
+                );
+            }
+        }
+        await pool.query(
+            `INSERT INTO app_meta (key, value) VALUES ('initial_hall_of_fame_seeded', 'true')
              ON CONFLICT (key) DO NOTHING`
         );
     }

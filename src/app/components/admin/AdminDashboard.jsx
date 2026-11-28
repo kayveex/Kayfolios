@@ -14,6 +14,7 @@ import {
     MagnifyingGlass,
     NotePencil,
     Plus,
+    RocketLaunch,
     SignOut,
     Trash,
     Trophy,
@@ -23,6 +24,7 @@ import ProjectsManager from "./ProjectsManager";
 import SchoolEventsManager from "./SchoolEventsManager";
 import CompetitionsManager from "./CompetitionsManager";
 import CertificatesManager from "./CertificatesManager";
+import HallOfFameManager from "./HallOfFameManager";
 
 const AdminDashboard = ({
     initialPosts,
@@ -30,15 +32,17 @@ const AdminDashboard = ({
     initialSchoolEvents = [],
     initialCompetitionWins = [],
     initialCertificates = [],
+    initialHallOfFame = [],
     initialMaintenance = { enabled: false, message: "" },
 }) => {
     const router = useRouter();
-    const [activeSection, setActiveSection] = useState("posts"); // 'posts' | 'projects' | 'events' | 'wins' | 'certs'
+    const [activeSection, setActiveSection] = useState("posts"); // 'posts' | 'projects' | 'events' | 'wins' | 'certs' | 'hallOfFame'
     const [posts, setPosts] = useState(initialPosts);
     const [projects, setProjects] = useState(initialProjects);
     const [schoolEvents, setSchoolEvents] = useState(initialSchoolEvents);
     const [competitionWins, setCompetitionWins] = useState(initialCompetitionWins);
     const [certificates, setCertificates] = useState(initialCertificates);
+    const [hallOfFame, setHallOfFame] = useState(initialHallOfFame);
     const [maintenanceEnabled, setMaintenanceEnabled] = useState(
         Boolean(initialMaintenance?.enabled)
     );
@@ -268,14 +272,26 @@ const AdminDashboard = ({
                         <button
                             type="button"
                             onClick={() => setActiveSection("certs")}
-                            className={`col-span-2 py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
                                 activeSection === "certs"
                                     ? "bg-primaryYellow text-background"
                                     : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
                             }`}
                         >
                             <Certificate size={14} />
-                            Certificates
+                            Certs
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("hallOfFame")}
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
+                                activeSection === "hallOfFame"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <RocketLaunch size={14} />
+                            Hall of Fame
                         </button>
                     </div>
 
@@ -371,6 +387,28 @@ const AdminDashboard = ({
                                     {competitionWins.length}
                                 </strong>{" "}
                                 ({competitionWins.filter((w) => w.isFeatured).length} visible).
+                            </p>
+                        </div>
+                    ) : activeSection === "hallOfFame" ? (
+                        <div className="bg-surface border-2 border-primaryWhite/40 p-3.5 text-xs space-y-2">
+                            <p className="text-primaryWhite font-bold flex items-center gap-2">
+                                <RocketLaunch size={15} className="text-primaryYellow" />
+                                Student Hall of Fame
+                            </p>
+                            <p className="text-[11px] text-secondaryWhite leading-relaxed">
+                                Curate top student products &amp; projects shown on Home &amp;{" "}
+                                <Link
+                                    href="/hall-of-fame"
+                                    target="_blank"
+                                    className="text-primaryYellow underline"
+                                >
+                                    /hall-of-fame
+                                </Link>
+                                . Total:{" "}
+                                <strong className="text-primaryWhite">
+                                    {hallOfFame.length}
+                                </strong>{" "}
+                                ({hallOfFame.filter((h) => h.isPublished).length} visible).
                             </p>
                         </div>
                     ) : (
@@ -490,6 +528,11 @@ const AdminDashboard = ({
                         <CertificatesManager
                             certificates={certificates}
                             setCertificates={setCertificates}
+                        />
+                    ) : activeSection === "hallOfFame" ? (
+                        <HallOfFameManager
+                            items={hallOfFame}
+                            setItems={setHallOfFame}
                         />
                     ) : (
                         <>

@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -53,7 +53,19 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
     const [publishedDate, setPublishedDate] = useState(
         toDateInputValue(initialPost?.publishedAt || initialPost?.date)
     );
-    const [readTime, setReadTime] = useState(initialPost?.readTime || "");
+    const { wordCount, estimatedReadTime } = useMemo(() => {
+        const plain = (content || "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/&nbsp;/gi, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        const words = plain ? plain.split(" ").length : 0;
+        const minutes = Math.max(1, Math.ceil(words / 200));
+        return {
+            wordCount: words,
+            estimatedReadTime: `${minutes} min read`,
+        };
+    }, [content]);
     const [cropFile, setCropFile] = useState(null);
 
     const [previewOpen, setPreviewOpen] = useState(false);
@@ -135,7 +147,6 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
             coverImage: coverImage.trim() || null,
             tags,
             status: targetStatus,
-            readTime: readTime.trim() || undefined,
             publishedAt: publishedDate ? new Date(`${publishedDate}T10:00:00Z`).toISOString() : null,
         };
 
@@ -527,22 +538,20 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
                         />
                     </div>
 
-                    {/* Read Time */}
-                    <div>
-                        <label
-                            htmlFor="post-readtime"
-                            className="block text-xs font-semibold text-primaryWhite mb-1.5"
-                        >
-                            Read Time (optional)
-                        </label>
-                        <input
-                            id="post-readtime"
-                            type="text"
-                            value={readTime}
-                            onChange={(e) => setReadTime(e.target.value)}
-                            placeholder="Auto-calculated if left blank"
-                            className="w-full bg-surfaceDark text-primaryWhite text-xs px-3 py-2 border border-primaryWhite/40 focus:border-primaryYellow focus:outline-none"
-                        />
+                    {/* Auto Read Time */}
+                    <div className="bg-surfaceDark border border-primaryWhite/25 p-3 space-y-1">
+                        <span className="block text-xs font-semibold text-primaryWhite">
+                            Estimated Read Time
+                        </span>
+                        <p className="text-xs text-primaryYellow font-bold">
+                            {estimatedReadTime}
+                            <span className="text-secondaryWhite font-normal ml-2">
+                                ({wordCount} {wordCount === 1 ? "word" : "words"})
+                            </span>
+                        </p>
+                        <p className="text-[10px] text-secondaryWhite">
+                            Automatically calculated (~200 words/min).
+                        </p>
                     </div>
                 </aside>
             </div>

@@ -3,6 +3,7 @@ import HeroSection from "./components/herosection";
 import QuotesSection from "./components/quotessection";
 import TeachingSection from "./components/teachingsection";
 import MomentsSection from "./components/momentssection";
+import HallOfFameSection from "./components/halloffamesection";
 import ProjectSection from "./components/projectsection";
 import CertificateSection from "./components/certificatesection";
 import LatestPostsSection from "./components/latestpostssection";
@@ -28,6 +29,7 @@ export default async function Home() {
                 <QuotesSection />
                 <TeachingSection />
                 <MomentsSection />
+                <HallOfFameSection />
                 <ProjectSection />
                 <CertificateSection />
                 <LatestPostsSection />

@@ -5,6 +5,7 @@ import { getAllProjects } from "@/lib/projects";
 import { getAllSchoolEvents } from "@/lib/schoolEvents";
 import { getAllCompetitionWins } from "@/lib/competitions";
 import { getAllCertificates } from "@/lib/certificates";
+import { getAllHallOfFame } from "@/lib/hallOfFame";
 import { getMaintenanceConfig } from "@/lib/maintenance";
 import AdminDashboard from "@/app/components/admin/AdminDashboard";
 
@@ -25,6 +26,7 @@ export default async function AdminPage() {
         schoolEvents,
         competitionWins,
         certificates,
+        hallOfFame,
         maintenanceConfig,
     ] = await Promise.all([
         getAllPosts({ includeDrafts: true }),
@@ -32,6 +34,7 @@ export default async function AdminPage() {
         getAllSchoolEvents(),
         getAllCompetitionWins(),
         getAllCertificates(),
+        getAllHallOfFame(),
         getMaintenanceConfig(),
     ]);
     return (
@@ -41,6 +44,7 @@ export default async function AdminPage() {
             initialSchoolEvents={schoolEvents}
             initialCompetitionWins={competitionWins}
             initialCertificates={certificates}
+            initialHallOfFame={hallOfFame}
             initialMaintenance={maintenanceConfig}
         />
     );

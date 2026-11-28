@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import "./globals.css";
 import PrelineScript from "@/app/components/PrelineScript";
+import HackerBootOverlay from "@/app/components/HackerBootOverlay";
 
 export const metadata = {
   title: "Kayfolios",
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
         className="bg-background text-primaryWhite antialiased selection:bg-primaryYellow selection:text-background"
         suppressHydrationWarning={true}
       >
+        <HackerBootOverlay />
         {children}
         <PrelineScript />
       </body>

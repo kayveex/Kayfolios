@@ -19,6 +19,9 @@ const Footer = () => {
                     <Link href="/" className="hover:text-primaryYellow transition-colors">
                         /home
                     </Link>
+                    <Link href="/hall-of-fame" className="hover:text-primaryYellow transition-colors">
+                        /hall-of-fame
+                    </Link>
                     <Link href="/blog" className="hover:text-primaryYellow transition-colors">
                         /blog
                     </Link>

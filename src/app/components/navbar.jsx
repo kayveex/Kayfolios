@@ -7,12 +7,11 @@ import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
     { href: "/", label: "home" },
-    { href: "/competitions", label: "wins", matchPrefix: "/competitions" },
     { href: "/school-events", label: "moments", matchPrefix: "/school-events" },
+    { href: "/hall-of-fame", label: "hall-of-fame", matchPrefix: "/hall-of-fame" },
     { href: "/projects", label: "projects", matchPrefix: "/projects" },
     { href: "/certificates", label: "certs", matchPrefix: "/certificates" },
     { href: "/blog", label: "blog", matchPrefix: "/blog" },
-    { href: "/#contact_sec", label: "contact" },
 ];
 
 const Navbar = () => {

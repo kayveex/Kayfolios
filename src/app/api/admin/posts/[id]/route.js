@@ -67,10 +67,7 @@ export async function PATCH(request, { params }) {
                     : "draft"
                 : existing.status;
 
-        const readTime =
-            body?.readTime !== undefined
-                ? String(body.readTime).trim() || estimateReadTime(content)
-                : existing.readTime;
+        const readTime = estimateReadTime(content);
 
         const slug =
             body?.slug !== undefined && body.slug !== existing.slug
