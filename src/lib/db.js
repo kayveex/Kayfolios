@@ -8,11 +8,16 @@ function getPool() {
     }
 
     if (!globalForPg.__kayfoliosPool) {
+        const isLocal =
+            process.env.DATABASE_URL.includes("localhost") ||
+            process.env.DATABASE_URL.includes("127.0.0.1");
+
         globalForPg.__kayfoliosPool = new Pool({
             connectionString: process.env.DATABASE_URL,
-            ssl: { rejectUnauthorized: false },
-            max: 5,
-            idleTimeoutMillis: 30000,
+            ssl: isLocal ? false : { rejectUnauthorized: false },
+            max: 3, // Lebih ramah serverless function Vercel
+            idleTimeoutMillis: 10000,
+            connectionTimeoutMillis: 10000,
         });
     }
 
