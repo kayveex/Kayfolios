@@ -116,6 +116,155 @@ export default async function BlogPage() {
     },
 ];
 
+const INITIAL_PROJECTS = [
+    {
+        name: "Foodbless App - Dicoding Capstone",
+        description:
+            "A web application that connects customers to restaurants and stores that have surplus unsold food.",
+        technologies: ["NextJS", "ExpressJS", "MySQL", "RESTful API"],
+        image: "/assets/FoodBless.png",
+        url: "https://github.com/Foodbless-Dicoding",
+        sort_order: 1,
+        is_featured: true,
+    },
+    {
+        name: "SIMBK SMKN 1 Purwakarta",
+        description:
+            "Web Application project to fulfill the final assignment for Microteaching course. Created with XP development stages.",
+        technologies: ["Laravel", "MySQL"],
+        image: "/assets/nepurs.jpg",
+        url: "https://github.com/kayveex/NepurBKApp",
+        sort_order: 2,
+        is_featured: true,
+    },
+    {
+        name: "TanyaLaraAja",
+        description: "A Forum Website for Laravel Enthusiasts.",
+        technologies: ["Laravel", "MySQL"],
+        image: "/assets/tanyalara.jpg",
+        url: "https://gitlab.com/kayveex/sanber47-kelompok7",
+        sort_order: 3,
+        is_featured: true,
+    },
+];
+
+const INITIAL_SCHOOL_EVENTS = [
+    {
+        title: "[Placeholder] Hands-On Coding & Web Projects in the Computer Lab",
+        category: "LabPractice",
+        event_date: "Oct 2025",
+        caption:
+            "Students debugging together and presenting their very first websites in front of the class.",
+        image: "",
+        sort_order: 1,
+        is_featured: true,
+        is_published: true,
+    },
+    {
+        title: "[Placeholder] School Festival, Classmeeting & Student Showcase",
+        category: "SchoolEvent",
+        event_date: "Dec 2025",
+        caption:
+            "Memories outside the classroom — joining school events, student tech showcases, and group photos with the whole cohort.",
+        image: "",
+        sort_order: 2,
+        is_featured: true,
+        is_published: true,
+    },
+    {
+        title: "[Placeholder] Pre-Competition Briefing & Team Preparation",
+        category: "Coaching",
+        event_date: "Feb 2026",
+        caption:
+            "Intensive practice sessions, final pitch deck reviews, and team huddles before representing the school at competitions.",
+        image: "",
+        sort_order: 3,
+        is_featured: true,
+        is_published: true,
+    },
+];
+
+const INITIAL_COMPETITION_WINS = [
+    {
+        award: "1st Place [Placeholder]",
+        competition: "[Web Design / Programming Competition Name]",
+        level: "City / Provincial Level",
+        year: "2026",
+        students: "[Student Team / Mentee Names]",
+        summary:
+            "[Placeholder] A short story about how the team built their project, the challenges faced before the deadline, and the excitement of winning on stage.",
+        image: "",
+        sort_order: 1,
+        is_featured: true,
+    },
+    {
+        award: "2nd Place [Placeholder]",
+        competition: "[UI/UX or Tech Innovation Competition]",
+        level: "National / Regional Level",
+        year: "2025",
+        students: "[Student Team / Mentee Names]",
+        summary:
+            "[Placeholder] Developed a digital prototype addressing real school community needs and presented the solution in front of the judging panel.",
+        image: "",
+        sort_order: 2,
+        is_featured: true,
+    },
+    {
+        award: "Finalist / Runner-Up [Placeholder]",
+        competition: "[OSN-K / Student Informatics Olympiad]",
+        level: "Regency / City Level",
+        year: "2025",
+        students: "[Mentored Student Name]",
+        summary:
+            "[Placeholder] After-school algorithmic problem-solving sessions with enthusiastic students sharpening their logic and competitive programming skills.",
+        image: "",
+        sort_order: 3,
+        is_featured: true,
+    },
+];
+
+const INITIAL_CERTIFICATES = [
+    {
+        title: "[Placeholder] Informatics Educator & Kurikulum Merdeka Workshop",
+        issuer: "Kemendikbudristek / MGMP Informatika",
+        issued_date: "Nov 2025",
+        category: "Teaching",
+        credential_id: "CERT-INF-2025-001",
+        credential_url: "",
+        description:
+            "[Placeholder] Completed intensive training on project-based Informatics instruction, computational thinking, and AI literacy for high school classrooms.",
+        image: "",
+        sort_order: 1,
+        is_featured: true,
+    },
+    {
+        title: "[Placeholder] Full-Stack Web Development Certification",
+        issuer: "Dicoding Indonesia",
+        issued_date: "Aug 2024",
+        category: "WebDev",
+        credential_id: "DCD-WEB-2024-882",
+        credential_url: "",
+        description:
+            "[Placeholder] Built production-ready web applications with React, Next.js, RESTful APIs, and relational databases.",
+        image: "",
+        sort_order: 2,
+        is_featured: true,
+    },
+    {
+        title: "[Placeholder] IT Competition Coach & Mentor Recognition",
+        issuer: "Provincial Education Office",
+        issued_date: "Feb 2026",
+        category: "Coaching",
+        credential_id: "COACH-2026-014",
+        credential_url: "",
+        description:
+            "[Placeholder] Awarded for mentoring student teams to podium finishes in regional and national informatics & web design competitions.",
+        image: "",
+        sort_order: 3,
+        is_featured: true,
+    },
+];
+
 async function initSchema(pool) {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS posts (
@@ -135,6 +284,85 @@ async function initSchema(pool) {
 
         CREATE INDEX IF NOT EXISTS idx_posts_status_published
             ON posts (status, published_at DESC NULLS LAST, created_at DESC);
+
+        CREATE TABLE IF NOT EXISTS projects (
+            id SERIAL PRIMARY KEY,
+            name TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            technologies TEXT[] NOT NULL DEFAULT '{}',
+            image TEXT NOT NULL DEFAULT '',
+            url TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_featured BOOLEAN NOT NULL DEFAULT true,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_projects_featured_order
+            ON projects (is_featured, sort_order ASC, id DESC);
+
+        CREATE TABLE IF NOT EXISTS school_events (
+            id SERIAL PRIMARY KEY,
+            title TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'SchoolEvent',
+            event_date TEXT NOT NULL DEFAULT '',
+            caption TEXT NOT NULL DEFAULT '',
+            image TEXT NOT NULL DEFAULT '',
+            images TEXT[] NOT NULL DEFAULT '{}',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_featured BOOLEAN NOT NULL DEFAULT true,
+            is_published BOOLEAN NOT NULL DEFAULT true,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        ALTER TABLE school_events
+            ADD COLUMN IF NOT EXISTS images TEXT[] NOT NULL DEFAULT '{}';
+
+        UPDATE school_events
+        SET images = ARRAY[image]
+        WHERE COALESCE(image, '') <> ''
+          AND cardinality(images) = 0;
+
+        CREATE INDEX IF NOT EXISTS idx_school_events_order
+            ON school_events (is_published, is_featured, sort_order ASC, id DESC);
+
+        CREATE TABLE IF NOT EXISTS competition_wins (
+            id SERIAL PRIMARY KEY,
+            award TEXT NOT NULL,
+            competition TEXT NOT NULL,
+            level TEXT NOT NULL DEFAULT '',
+            year TEXT NOT NULL DEFAULT '',
+            students TEXT NOT NULL DEFAULT '',
+            summary TEXT NOT NULL DEFAULT '',
+            image TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_featured BOOLEAN NOT NULL DEFAULT true,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_competition_wins_order
+            ON competition_wins (is_featured, sort_order ASC, id DESC);
+
+        CREATE TABLE IF NOT EXISTS certificates (
+            id SERIAL PRIMARY KEY,
+            title TEXT NOT NULL,
+            issuer TEXT NOT NULL DEFAULT '',
+            issued_date TEXT NOT NULL DEFAULT '',
+            category TEXT NOT NULL DEFAULT 'Certification',
+            credential_id TEXT NOT NULL DEFAULT '',
+            credential_url TEXT NOT NULL DEFAULT '',
+            description TEXT NOT NULL DEFAULT '',
+            image TEXT NOT NULL DEFAULT '',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_featured BOOLEAN NOT NULL DEFAULT true,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_certificates_order
+            ON certificates (is_featured, sort_order ASC, id DESC);
 
         CREATE TABLE IF NOT EXISTS blog_media (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -179,6 +407,128 @@ async function initSchema(pool) {
         }
         await pool.query(
             `INSERT INTO app_meta (key, value) VALUES ('initial_posts_seeded', 'true')
+             ON CONFLICT (key) DO NOTHING`
+        );
+    }
+
+    const projectsSeededCheck = await pool.query(
+        `SELECT value FROM app_meta WHERE key = 'initial_projects_seeded'`
+    );
+
+    if (projectsSeededCheck.rowCount === 0) {
+        const countRes = await pool.query(`SELECT COUNT(*)::int AS total FROM projects`);
+        if (countRes.rows[0].total === 0) {
+            for (const project of INITIAL_PROJECTS) {
+                await pool.query(
+                    `INSERT INTO projects (name, description, technologies, image, url, sort_order, is_featured)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+                    [
+                        project.name,
+                        project.description,
+                        project.technologies,
+                        project.image,
+                        project.url,
+                        project.sort_order,
+                        project.is_featured,
+                    ]
+                );
+            }
+        }
+        await pool.query(
+            `INSERT INTO app_meta (key, value) VALUES ('initial_projects_seeded', 'true')
+             ON CONFLICT (key) DO NOTHING`
+        );
+    }
+
+    const eventsSeededCheck = await pool.query(
+        `SELECT value FROM app_meta WHERE key = 'initial_school_events_seeded'`
+    );
+
+    if (eventsSeededCheck.rowCount === 0) {
+        const countRes = await pool.query(`SELECT COUNT(*)::int AS total FROM school_events`);
+        if (countRes.rows[0].total === 0) {
+            for (const event of INITIAL_SCHOOL_EVENTS) {
+                await pool.query(
+                    `INSERT INTO school_events (title, category, event_date, caption, image, sort_order, is_featured, is_published)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+                    [
+                        event.title,
+                        event.category,
+                        event.event_date,
+                        event.caption,
+                        event.image,
+                        event.sort_order,
+                        event.is_featured,
+                        event.is_published,
+                    ]
+                );
+            }
+        }
+        await pool.query(
+            `INSERT INTO app_meta (key, value) VALUES ('initial_school_events_seeded', 'true')
+             ON CONFLICT (key) DO NOTHING`
+        );
+    }
+
+    const winsSeededCheck = await pool.query(
+        `SELECT value FROM app_meta WHERE key = 'initial_competition_wins_seeded'`
+    );
+
+    if (winsSeededCheck.rowCount === 0) {
+        const countRes = await pool.query(`SELECT COUNT(*)::int AS total FROM competition_wins`);
+        if (countRes.rows[0].total === 0) {
+            for (const win of INITIAL_COMPETITION_WINS) {
+                await pool.query(
+                    `INSERT INTO competition_wins (award, competition, level, year, students, summary, image, sort_order, is_featured)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+                    [
+                        win.award,
+                        win.competition,
+                        win.level,
+                        win.year,
+                        win.students,
+                        win.summary,
+                        win.image,
+                        win.sort_order,
+                        win.is_featured,
+                    ]
+                );
+            }
+        }
+        await pool.query(
+            `INSERT INTO app_meta (key, value) VALUES ('initial_competition_wins_seeded', 'true')
+             ON CONFLICT (key) DO NOTHING`
+        );
+    }
+
+    const certsSeededCheck = await pool.query(
+        `SELECT value FROM app_meta WHERE key = 'initial_certificates_seeded'`
+    );
+
+    if (certsSeededCheck.rowCount === 0) {
+        const countRes = await pool.query(`SELECT COUNT(*)::int AS total FROM certificates`);
+        if (countRes.rows[0].total === 0) {
+            for (const cert of INITIAL_CERTIFICATES) {
+                await pool.query(
+                    `INSERT INTO certificates (title, issuer, issued_date, category, credential_id, credential_url, description, image, sort_order, is_featured)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+                    [
+                        cert.title,
+                        cert.issuer,
+                        cert.issued_date,
+                        cert.category,
+                        cert.credential_id,
+                        cert.credential_url,
+                        cert.description,
+                        cert.image,
+                        cert.sort_order,
+                        cert.is_featured,
+                    ]
+                );
+            }
+        }
+        await pool.query(
+            `INSERT INTO app_meta (key, value) VALUES ('initial_certificates_seeded', 'true')
              ON CONFLICT (key) DO NOTHING`
         );
     }

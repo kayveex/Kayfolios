@@ -15,6 +15,7 @@ import {
     X,
 } from "@phosphor-icons/react";
 import TiptapEditor from "./TiptapEditor";
+import ImageCropModal from "./ImageCropModal";
 
 function toSlug(text) {
     return (text || "")
@@ -53,6 +54,7 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
         toDateInputValue(initialPost?.publishedAt || initialPost?.date)
     );
     const [readTime, setReadTime] = useState(initialPost?.readTime || "");
+    const [cropFile, setCropFile] = useState(null);
 
     const [previewOpen, setPreviewOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(true);
@@ -86,15 +88,22 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
         setTags((prev) => prev.filter((t) => t !== tagToRemove));
     };
 
-    const handleCoverUpload = async (e) => {
+    const handleCoverUpload = (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
+        setFeedback({ type: "", message: "" });
+        setCropFile(file);
+        e.target.value = "";
+    };
+
+    const uploadCroppedCover = async (fileToUpload) => {
+        setCropFile(null);
         setUploadingCover(true);
         setFeedback({ type: "", message: "" });
 
         try {
             const formData = new FormData();
-            formData.append("file", file);
+            formData.append("file", fileToUpload);
             const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
             const data = await res.json();
             if (!res.ok) {
@@ -106,7 +115,6 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
             setFeedback({ type: "error", message: "Failed to upload cover image." });
         } finally {
             setUploadingCover(false);
-            e.target.value = "";
         }
     };
 
@@ -174,6 +182,14 @@ const PostEditor = ({ mode = "create", initialPost = null }) => {
 
     return (
         <div className="min-h-screen bg-background flex flex-col">
+            {cropFile && (
+                <ImageCropModal
+                    file={cropFile}
+                    defaultAspect="16:9"
+                    onConfirm={uploadCroppedCover}
+                    onCancel={() => setCropFile(null)}
+                />
+            )}
             {/* Blogger Top Action Bar */}
             <header className="sticky top-0 z-30 bg-surface border-b-2 border-primaryYellow px-4 sm:px-6 py-3">
                 <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">

@@ -47,7 +47,7 @@ const HeroSection = () => {
             {/* Left Intro */}
             <div className="flex flex-col w-full lg:w-1/2 items-start">
                 <span className="text-xs font-bold uppercase tracking-wider bg-primaryYellow text-background px-2.5 py-1 mb-5">
-                    High School Informatics Teacher &amp; Web Developer
+                    An Introduction
                 </span>
 
                 <div id="typing-text-hero" className="w-full">
@@ -72,7 +72,7 @@ const HeroSection = () => {
                 </div>
 
                 <p className="text-secondaryWhite max-w-lg text-sm sm:text-base leading-relaxed mt-5">
-                    Teaching logic and programming in high school, mentoring students to win IT
+                    Teaching logic and programming to senior high school students, mentoring them to win IT
                     competitions, and continuously building digital products.
                 </p>
 
@@ -81,10 +81,10 @@ const HeroSection = () => {
                     <a
                         target="_blank"
                         rel="noopener noreferrer"
-                        href="https://drive.google.com/file/d/1FphxfsT7KQTEulHF5-0I83lP3iHH0pcU/view?usp=sharing"
+                        href="https://docs.google.com/document/d/1gxE2OAMCzK0NTLMc6elosmSm8sCnLWRw-eea52o7OUo/edit?usp=sharing"
                         className="py-2.5 px-4 inline-flex items-center gap-2 text-xs sm:text-sm font-bold bg-primaryYellow text-background border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150"
                     >
-                        Download My CV
+                        Check My CV
                         <ArrowFatLineDown size={18} weight="bold" />
                     </a>
 
@@ -131,11 +131,11 @@ const HeroSection = () => {
                         />
                     </div>
                     <div className="w-full flex flex-row items-center justify-center gap-2.5 bg-surface border-2 border-primaryWhite px-4 py-2.5 shadow-brutal-yellow">
-                        <span className="bg-primaryYellow w-3.5 h-3.5 shrink-0" />
+                        <span className="bg-green-400 w-3.5 h-3.5 shrink-0" />
                         <p className="text-secondaryWhite text-xs sm:text-sm">
                             Currently teaching{" "}
                             <span className="font-bold text-primaryWhite">
-                                High School Informatics &amp; IT Team
+                                Informatics
                             </span>
                         </p>
                     </div>

@@ -1,7 +1,7 @@
 # 🚀 Kayfolios — Portfolio & Blog Platform
 
-> Personal Portfolio & Full-Featured Blog Website for **Kornelius Rhesa, S.Pd.**  
-> High School Informatics Teacher, IT Competition Coach & Web Developer.
+> Personal Portfolio & Full-Featured Blog Website for **Kornelius Rhesa**  
+> High School Informatics Teacher, IT Competition Coach & Fullstack Developer.
 
 ---
 
@@ -404,5 +404,5 @@ colors: {
 ---
 
 ## 📄 License & Credits
-- Designed & Developed by **Kornelius Rhesa, S.Pd.**
+- Designed & Developed by **Kornelius Rhesa**
 - Built with **Next.js**, **Tailwind CSS**, and **Tiptap**.

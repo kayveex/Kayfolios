@@ -4,6 +4,7 @@ import QuotesSection from "./components/quotessection";
 import TeachingSection from "./components/teachingsection";
 import MomentsSection from "./components/momentssection";
 import ProjectSection from "./components/projectsection";
+import CertificateSection from "./components/certificatesection";
 import LatestPostsSection from "./components/latestpostssection";
 import SkillSection from "./components/skillsection";
 import ContactSection from "./components/contactsection";
@@ -21,6 +22,7 @@ export default function Home() {
                 <TeachingSection />
                 <MomentsSection />
                 <ProjectSection />
+                <CertificateSection />
                 <LatestPostsSection />
                 <SkillSection />
                 <ContactSection />

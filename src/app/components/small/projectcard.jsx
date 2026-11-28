@@ -6,14 +6,20 @@ const ProjectCard = ({ projectData }) => {
 
     return (
         <article className="flex flex-col bg-surface border-2 border-primaryWhite/80 shadow-brutal hover:border-primaryYellow hover:shadow-brutal-yellow hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150 group">
-            <div className="relative w-full aspect-video overflow-hidden border-b-2 border-primaryWhite/80 group-hover:border-primaryYellow bg-surfaceDark">
-                <Image
-                    src={projectData.image}
-                    alt={projectData.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover"
-                />
+            <div className="relative w-full aspect-video overflow-hidden border-b-2 border-primaryWhite/80 group-hover:border-primaryYellow bg-surfaceDark flex items-center justify-center">
+                {projectData.image ? (
+                    <Image
+                        src={projectData.image}
+                        alt={projectData.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover"
+                    />
+                ) : (
+                    <span className="text-xs font-bold text-primaryYellow tracking-wider uppercase">
+                        Project Preview
+                    </span>
+                )}
             </div>
 
             <div className="flex flex-col p-5 gap-3 flex-1">
@@ -38,17 +44,19 @@ const ProjectCard = ({ projectData }) => {
                     {projectData.description}
                 </p>
 
-                <div className="pt-3 mt-auto border-t border-primaryWhite/15">
-                    <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={projectData.url}
-                        className="py-2 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold border-2 border-primaryYellow text-primaryWhite hover:bg-primaryYellow hover:text-background transition-colors duration-150"
-                    >
-                        Check Repo
-                        <CaretRight size={16} weight="bold" />
-                    </a>
-                </div>
+                {projectData.url && (
+                    <div className="pt-3 mt-auto border-t border-primaryWhite/15">
+                        <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href={projectData.url}
+                            className="py-2 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold border-2 border-primaryYellow text-primaryWhite hover:bg-primaryYellow hover:text-background transition-colors duration-150"
+                        >
+                            Check Repo
+                            <CaretRight size={16} weight="bold" />
+                        </a>
+                    </div>
+                )}
             </div>
         </article>
     );

@@ -8,16 +8,35 @@ import {
     ArrowSquareOut,
     Article,
     Calendar,
+    Camera,
+    Certificate,
+    FolderSimple,
     MagnifyingGlass,
     NotePencil,
     Plus,
     SignOut,
     Trash,
+    Trophy,
 } from "@phosphor-icons/react";
+import ProjectsManager from "./ProjectsManager";
+import SchoolEventsManager from "./SchoolEventsManager";
+import CompetitionsManager from "./CompetitionsManager";
+import CertificatesManager from "./CertificatesManager";
 
-const AdminDashboard = ({ initialPosts }) => {
+const AdminDashboard = ({
+    initialPosts,
+    initialProjects = [],
+    initialSchoolEvents = [],
+    initialCompetitionWins = [],
+    initialCertificates = [],
+}) => {
     const router = useRouter();
+    const [activeSection, setActiveSection] = useState("posts"); // 'posts' | 'projects' | 'events' | 'wins' | 'certs'
     const [posts, setPosts] = useState(initialPosts);
+    const [projects, setProjects] = useState(initialProjects);
+    const [schoolEvents, setSchoolEvents] = useState(initialSchoolEvents);
+    const [competitionWins, setCompetitionWins] = useState(initialCompetitionWins);
+    const [certificates, setCertificates] = useState(initialCertificates);
     const [filterStatus, setFilterStatus] = useState("all"); // 'all' | 'published' | 'draft'
     const [searchQuery, setSearchQuery] = useState("");
     const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -126,59 +145,218 @@ const AdminDashboard = ({ initialPosts }) => {
             <div className="flex-1 w-full max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 items-start">
                 {/* Blogger-style Left Sidebar */}
                 <aside className="flex flex-col gap-4">
-                    <Link
-                        href="/admin/posts/new"
-                        className="w-full py-3 px-4 bg-primaryYellow text-background font-bold text-sm border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150 inline-flex items-center justify-center gap-2"
-                    >
-                        <Plus size={18} weight="bold" />
-                        New Post
-                    </Link>
+                    {/* Section Switcher */}
+                    <div className="bg-surface border-2 border-primaryWhite/40 p-1.5 grid grid-cols-2 gap-1">
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("posts")}
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
+                                activeSection === "posts"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <Article size={14} />
+                            Posts
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("projects")}
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
+                                activeSection === "projects"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <FolderSimple size={14} />
+                            Projects
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("events")}
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
+                                activeSection === "events"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <Camera size={14} />
+                            Events
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("wins")}
+                            className={`py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors ${
+                                activeSection === "wins"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <Trophy size={14} />
+                            Wins
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveSection("certs")}
+                            className={`col-span-2 py-2 px-1.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+                                activeSection === "certs"
+                                    ? "bg-primaryYellow text-background"
+                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                            }`}
+                        >
+                            <Certificate size={14} />
+                            Certificates
+                        </button>
+                    </div>
 
-                    <nav className="bg-surface border-2 border-primaryWhite/40 p-2 flex flex-col gap-1">
-                        {[
-                            { key: "all", label: "All Posts", count: stats.total },
-                            { key: "published", label: "Published", count: stats.published },
-                            { key: "draft", label: "Drafts", count: stats.draft },
-                        ].map((tab) => {
-                            const active = filterStatus === tab.key;
-                            return (
-                                <button
-                                    key={tab.key}
-                                    type="button"
-                                    onClick={() => setFilterStatus(tab.key)}
-                                    className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold transition-colors ${
-                                        active
-                                            ? "bg-primaryYellow text-background"
-                                            : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
-                                    }`}
+                    {activeSection === "posts" ? (
+                        <>
+                            <Link
+                                href="/admin/posts/new"
+                                className="w-full py-3 px-4 bg-primaryYellow text-background font-bold text-sm border-2 border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150 inline-flex items-center justify-center gap-2"
+                            >
+                                <Plus size={18} weight="bold" />
+                                New Post
+                            </Link>
+
+                            <nav className="bg-surface border-2 border-primaryWhite/40 p-2 flex flex-col gap-1">
+                                {[
+                                    { key: "all", label: "All Posts", count: stats.total },
+                                    { key: "published", label: "Published", count: stats.published },
+                                    { key: "draft", label: "Drafts", count: stats.draft },
+                                ].map((tab) => {
+                                    const active = filterStatus === tab.key;
+                                    return (
+                                        <button
+                                            key={tab.key}
+                                            type="button"
+                                            onClick={() => setFilterStatus(tab.key)}
+                                            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold transition-colors ${
+                                                active
+                                                    ? "bg-primaryYellow text-background"
+                                                    : "text-secondaryWhite hover:text-primaryWhite hover:bg-surfaceDark"
+                                            }`}
+                                        >
+                                            <span className="inline-flex items-center gap-2">
+                                                <Article size={15} />
+                                                {tab.label}
+                                            </span>
+                                            <span
+                                                className={`px-1.5 py-0.5 text-[11px] ${
+                                                    active
+                                                        ? "bg-background text-primaryYellow"
+                                                        : "bg-surfaceDark"
+                                                }`}
+                                            >
+                                                {tab.count}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </nav>
+                        </>
+                    ) : activeSection === "projects" ? (
+                        <div className="bg-surface border-2 border-primaryWhite/40 p-3.5 text-xs space-y-2">
+                            <p className="text-primaryWhite font-bold flex items-center gap-2">
+                                <FolderSimple size={15} className="text-primaryYellow" />
+                                Top Projects
+                            </p>
+                            <p className="text-[11px] text-secondaryWhite leading-relaxed">
+                                Manage projects displayed on your home page. Total:{" "}
+                                <strong className="text-primaryWhite">{projects.length}</strong>{" "}
+                                ({projects.filter((p) => p.isFeatured).length} visible).
+                            </p>
+                        </div>
+                    ) : activeSection === "events" ? (
+                        <div className="bg-surface border-2 border-primaryWhite/40 p-3.5 text-xs space-y-2">
+                            <p className="text-primaryWhite font-bold flex items-center gap-2">
+                                <Camera size={15} className="text-primaryYellow" />
+                                School Events
+                            </p>
+                            <p className="text-[11px] text-secondaryWhite leading-relaxed">
+                                Manage moments displayed on Home &amp;{" "}
+                                <Link
+                                    href="/school-events"
+                                    target="_blank"
+                                    className="text-primaryYellow underline"
                                 >
-                                    <span className="inline-flex items-center gap-2">
-                                        <Article size={15} />
-                                        {tab.label}
-                                    </span>
-                                    <span
-                                        className={`px-1.5 py-0.5 text-[11px] ${
-                                            active ? "bg-background text-primaryYellow" : "bg-surfaceDark"
-                                        }`}
-                                    >
-                                        {tab.count}
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </nav>
+                                    /school-events
+                                </Link>
+                                . Total:{" "}
+                                <strong className="text-primaryWhite">
+                                    {schoolEvents.length}
+                                </strong>{" "}
+                                ({schoolEvents.filter((e) => e.isPublished).length} published).
+                            </p>
+                        </div>
+                    ) : activeSection === "wins" ? (
+                        <div className="bg-surface border-2 border-primaryWhite/40 p-3.5 text-xs space-y-2">
+                            <p className="text-primaryWhite font-bold flex items-center gap-2">
+                                <Trophy size={15} className="text-primaryYellow" />
+                                Competition Wins
+                            </p>
+                            <p className="text-[11px] text-secondaryWhite leading-relaxed">
+                                Manage Student IT Competition Wins on your home page. Total:{" "}
+                                <strong className="text-primaryWhite">
+                                    {competitionWins.length}
+                                </strong>{" "}
+                                ({competitionWins.filter((w) => w.isFeatured).length} visible).
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="bg-surface border-2 border-primaryWhite/40 p-3.5 text-xs space-y-2">
+                            <p className="text-primaryWhite font-bold flex items-center gap-2">
+                                <Certificate size={15} className="text-primaryYellow" />
+                                Certificates
+                            </p>
+                            <p className="text-[11px] text-secondaryWhite leading-relaxed">
+                                Manage certificates displayed on Home &amp;{" "}
+                                <Link
+                                    href="/certificates"
+                                    target="_blank"
+                                    className="text-primaryYellow underline"
+                                >
+                                    /certificates
+                                </Link>
+                                . Total:{" "}
+                                <strong className="text-primaryWhite">
+                                    {certificates.length}
+                                </strong>{" "}
+                                ({certificates.filter((c) => c.isFeatured).length} visible).
+                            </p>
+                        </div>
+                    )}
 
                     <div className="bg-surface border-2 border-primaryWhite/25 p-4 text-xs text-secondaryWhite space-y-1.5">
                         <p className="text-primaryWhite font-bold">Database Connected</p>
                         <p className="text-[11px] leading-relaxed">
-                            Posts and uploaded images are stored in Supabase PostgreSQL and go live
-                            immediately on your blog.
+                            Posts, projects, events, wins, certificates, and uploaded images
+                            are stored in Supabase PostgreSQL and go live immediately.
                         </p>
                     </div>
                 </aside>
 
-                {/* Main Posts List */}
+                {/* Main Content Area */}
                 <main className="flex flex-col gap-5">
+                    {activeSection === "projects" ? (
+                        <ProjectsManager projects={projects} setProjects={setProjects} />
+                    ) : activeSection === "events" ? (
+                        <SchoolEventsManager
+                            events={schoolEvents}
+                            setEvents={setSchoolEvents}
+                        />
+                    ) : activeSection === "wins" ? (
+                        <CompetitionsManager
+                            wins={competitionWins}
+                            setWins={setCompetitionWins}
+                        />
+                    ) : activeSection === "certs" ? (
+                        <CertificatesManager
+                            certificates={certificates}
+                            setCertificates={setCertificates}
+                        />
+                    ) : (
+                        <>
                     {/* Search Bar */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface border-2 border-primaryWhite/30 p-3.5">
                         <div className="relative flex-1">
@@ -340,6 +518,8 @@ const AdminDashboard = ({ initialPosts }) => {
                                 </article>
                             ))}
                         </div>
+                    )}
+                        </>
                     )}
                 </main>
             </div>

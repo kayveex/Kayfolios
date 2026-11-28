@@ -6,11 +6,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
-    { href: "/#home_sec", label: "home" },
-    { href: "/#teaching_sec", label: "teaching" },
-    { href: "/#moments_sec", label: "moments" },
-    { href: "/#projects_sec", label: "projects" },
-    { href: "/blog", label: "blog", isBlog: true },
+    { href: "/", label: "home" },
+    { href: "/competitions", label: "wins", matchPrefix: "/competitions" },
+    { href: "/school-events", label: "moments", matchPrefix: "/school-events" },
+    { href: "/projects", label: "projects", matchPrefix: "/projects" },
+    { href: "/certificates", label: "certs", matchPrefix: "/certificates" },
+    { href: "/blog", label: "blog", matchPrefix: "/blog" },
     { href: "/#contact_sec", label: "contact" },
 ];
 
@@ -32,13 +33,10 @@ const Navbar = () => {
     const toggleMenu = () => setIsOpen((prev) => !prev);
     const closeMenu = () => setIsOpen(false);
 
-    const isBlogActive = pathname?.startsWith("/blog");
-
     return (
         <header
-            className={`sticky top-0 z-50 w-full bg-background transition-colors duration-150 ${
-                scrolled ? "border-b-2 border-primaryYellow" : "border-b border-primaryWhite/10"
-            }`}
+            className={`sticky top-0 z-50 w-full bg-background transition-colors duration-150 ${scrolled ? "border-b-2 border-primaryYellow" : "border-b border-primaryWhite/10"
+                }`}
         >
             <nav className="flex flex-row w-full max-w-7xl mx-auto h-[72px] px-6 md:px-12 lg:px-20 items-center justify-between">
                 {/* Logo Section */}
@@ -49,16 +47,17 @@ const Navbar = () => {
                 {/* Desktop Menu */}
                 <div className="hidden md:flex flex-row items-center gap-6">
                     {NAV_LINKS.map((item) => {
-                        const active = item.isBlog ? isBlogActive : pathname === "/" && item.label === "home";
+                        const active = item.matchPrefix
+                            ? pathname?.startsWith(item.matchPrefix)
+                            : pathname === "/" && item.label === "home";
                         return (
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                className={`text-sm transition-colors duration-150 ${
-                                    active
-                                        ? "text-primaryYellow font-semibold"
-                                        : "text-primaryWhite hover:text-primaryYellow"
-                                }`}
+                                className={`text-sm transition-colors duration-150 ${active
+                                    ? "text-primaryYellow font-semibold"
+                                    : "text-primaryWhite hover:text-primaryYellow"
+                                    }`}
                             >
                                 <span className="text-primaryYellow mr-1">#</span>
                                 {item.label}
@@ -84,15 +83,16 @@ const Navbar = () => {
                 <div className="fixed inset-0 top-[72px] bg-background border-t-2 border-primaryYellow z-40 md:hidden">
                     <div className="flex flex-col items-start px-8 py-10 space-y-6">
                         {NAV_LINKS.map((item) => {
-                            const active = item.isBlog && isBlogActive;
+                            const active = item.matchPrefix
+                                ? pathname?.startsWith(item.matchPrefix)
+                                : false;
                             return (
                                 <Link
                                     key={item.label}
                                     href={item.href}
                                     onClick={closeMenu}
-                                    className={`text-xl ${
-                                        active ? "text-primaryYellow font-bold" : "text-primaryWhite hover:text-primaryYellow"
-                                    }`}
+                                    className={`text-xl ${active ? "text-primaryYellow font-bold" : "text-primaryWhite hover:text-primaryYellow"
+                                        }`}
                                 >
                                     <span className="text-primaryYellow mr-2">#</span>
                                     {item.label}

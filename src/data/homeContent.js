@@ -28,7 +28,7 @@ export const TEACHING_EXPERIENCES = [
         period: "2025 — Present",
         badge: "Mentor & Coach",
         description:
-            "Mentoring students to prepare for city, provincial, and national tech competitions — from idea brainstorming and coding practice to pitch deck rehearsals.",
+            "Mentoring students to prepare for city, provincial, and national tech competitions. From idea brainstorming and coding practice to pitch deck rehearsals.",
         highlights: [
             "Web Design & UI/UX Contests",
             "Student Hackathons & Tech Papers",

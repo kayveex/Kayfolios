@@ -24,6 +24,7 @@ import {
     TextUnderline,
     UploadSimple,
 } from "@phosphor-icons/react";
+import ImageCropModal from "./ImageCropModal";
 
 function ToolbarButton({ active, onClick, title, disabled, children }) {
     return (
@@ -52,6 +53,7 @@ const TiptapEditor = ({ value, onChange }) => {
     const [linkUrl, setLinkUrl] = useState("");
     const [imgUrlPromptOpen, setImgUrlPromptOpen] = useState(false);
     const [imgUrl, setImgUrl] = useState("");
+    const [cropFile, setCropFile] = useState(null);
     const fileInputRef = useRef(null);
 
     const editor = useEditor({
@@ -118,15 +120,23 @@ const TiptapEditor = ({ value, onChange }) => {
         setImgUrlPromptOpen(false);
     };
 
-    const handleFileUpload = async (e) => {
+    const handleFileUpload = (e) => {
         const file = e.target.files?.[0];
         if (!file || !editor) return;
+        setUploadError("");
+        setCropFile(file);
+        e.target.value = "";
+    };
+
+    const uploadCroppedInline = async (fileToUpload) => {
+        setCropFile(null);
+        if (!editor) return;
         setUploadError("");
         setUploading(true);
 
         try {
             const formData = new FormData();
-            formData.append("file", file);
+            formData.append("file", fileToUpload);
             const res = await fetch("/api/admin/upload", {
                 method: "POST",
                 body: formData,
@@ -135,18 +145,29 @@ const TiptapEditor = ({ value, onChange }) => {
             if (!res.ok) {
                 setUploadError(data.error || "Upload failed.");
             } else {
-                editor.chain().focus().setImage({ src: data.url, alt: file.name }).run();
+                editor
+                    .chain()
+                    .focus()
+                    .setImage({ src: data.url, alt: fileToUpload.name })
+                    .run();
             }
         } catch {
             setUploadError("Failed to upload image.");
         } finally {
             setUploading(false);
-            e.target.value = "";
         }
     };
 
     return (
         <div className="bg-surface border-2 border-primaryWhite/80 shadow-brutal flex flex-col">
+            {cropFile && (
+                <ImageCropModal
+                    file={cropFile}
+                    defaultAspect="original"
+                    onConfirm={uploadCroppedInline}
+                    onCancel={() => setCropFile(null)}
+                />
+            )}
             {/* Blogger-style Toolbar */}
             <div className="bg-surfaceDark border-b-2 border-primaryWhite/30 p-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-[64px] z-20">
                 <div className="flex flex-wrap items-center gap-1.5">
