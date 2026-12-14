@@ -40,6 +40,7 @@ const ImageCropModal = ({
         if (!file) return;
         const url = URL.createObjectURL(file);
         setImageUrl(url);
+        setNaturalSize({ w: 0, h: 0 });
         setZoom(1);
         setOffset({ x: 0, y: 0 });
         setAspectKey(defaultAspect);

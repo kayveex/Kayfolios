@@ -528,7 +528,7 @@ const HallOfFameManager = ({ items, setItems }) => {
                                         type="file"
                                         accept="image/*"
                                         onChange={(e) =>
-                                            handleFileSelect(e, "studentAvatar", 1)
+                                            handleFileSelect(e, "studentAvatar", "1:1")
                                         }
                                         className="hidden"
                                     />
@@ -571,7 +571,7 @@ const HallOfFameManager = ({ items, setItems }) => {
                                         type="file"
                                         accept="image/*"
                                         onChange={(e) =>
-                                            handleFileSelect(e, "coverImage", 16 / 9)
+                                            handleFileSelect(e, "coverImage", "16:9")
                                         }
                                         className="hidden"
                                     />
@@ -780,9 +780,9 @@ const HallOfFameManager = ({ items, setItems }) => {
             {cropTarget && (
                 <ImageCropModal
                     file={cropTarget.file}
-                    initialAspect={cropTarget.aspect}
+                    defaultAspect={cropTarget.aspect}
                     onCancel={() => setCropTarget(null)}
-                    onComplete={uploadCroppedFile}
+                    onConfirm={uploadCroppedFile}
                 />
             )}
 
