@@ -15,12 +15,24 @@ const Footer = () => {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-5 text-xs text-secondaryWhite">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs text-secondaryWhite">
                     <Link href="/" className="hover:text-primaryYellow transition-colors">
                         /home
                     </Link>
+                    <Link href="/competitions" className="hover:text-primaryYellow transition-colors">
+                        /wins
+                    </Link>
                     <Link href="/hall-of-fame" className="hover:text-primaryYellow transition-colors">
                         /hall-of-fame
+                    </Link>
+                    <Link href="/school-events" className="hover:text-primaryYellow transition-colors">
+                        /moments
+                    </Link>
+                    <Link href="/projects" className="hover:text-primaryYellow transition-colors">
+                        /projects
+                    </Link>
+                    <Link href="/certificates" className="hover:text-primaryYellow transition-colors">
+                        /certificates
                     </Link>
                     <Link href="/blog" className="hover:text-primaryYellow transition-colors">
                         /blog

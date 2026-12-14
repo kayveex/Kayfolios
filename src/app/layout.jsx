@@ -2,6 +2,8 @@
 import "./globals.css";
 import PrelineScript from "@/app/components/PrelineScript";
 import HackerBootOverlay from "@/app/components/HackerBootOverlay";
+import BackToTop from "@/app/components/BackToTop";
+import QuickCommandPalette from "@/app/components/QuickCommandPalette";
 
 export const metadata = {
   title: "Kayfolios",
@@ -23,7 +25,9 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning={true}
       >
         <HackerBootOverlay />
+        <QuickCommandPalette />
         {children}
+        <BackToTop />
         <PrelineScript />
       </body>
     </html>

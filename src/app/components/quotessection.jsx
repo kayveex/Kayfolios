@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const QuotesSection = () => {
     return (
-        <section id="quotes_sec" className="py-10 md:py-14 flex justify-center">
+        <section id="quotes_sec" className="pt-2 pb-10 md:pb-12 flex justify-center">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 w-full max-w-3xl">
                 {/* Standalone 1:1 Rounded Avatar on the Left */}
                 <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-primaryYellow bg-surfaceDark shadow-brutal shrink-0 aspect-square">

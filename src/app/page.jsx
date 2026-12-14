@@ -1,12 +1,8 @@
 import Navbar from "./components/navbar";
 import HeroSection from "./components/herosection";
 import QuotesSection from "./components/quotessection";
-import TeachingSection from "./components/teachingsection";
-import MomentsSection from "./components/momentssection";
-import HallOfFameSection from "./components/halloffamesection";
-import ProjectSection from "./components/projectsection";
-import CertificateSection from "./components/certificatesection";
-import LatestPostsSection from "./components/latestpostssection";
+import EducatorShowcaseSection from "./components/EducatorShowcaseSection";
+import PortfolioShowcaseSection from "./components/PortfolioShowcaseSection";
 import SkillSection from "./components/skillsection";
 import ContactSection from "./components/contactsection";
 import Footer from "./components/small/footer";
@@ -25,15 +21,20 @@ export default async function Home() {
         <div className="bg-background min-h-screen flex flex-col">
             <Navbar />
             <main className="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+                {/* 1. Intro & Philosophy */}
                 <HeroSection />
                 <QuotesSection />
-                <TeachingSection />
-                <MomentsSection />
-                <HallOfFameSection />
-                <ProjectSection />
-                <CertificateSection />
-                <LatestPostsSection />
+
+                {/* 2. Teaching & Student Impact (Tabbed: Wins, Hall of Fame, Moments) */}
+                <EducatorShowcaseSection />
+
+                {/* 3. Engineering, Credentials & Writing (Tabbed: Projects, Certificates, Blog) */}
+                <PortfolioShowcaseSection />
+
+                {/* 4. Skills */}
                 <SkillSection />
+
+                {/* 5. Contact */}
                 <ContactSection />
             </main>
             <Footer />

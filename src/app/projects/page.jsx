@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
             <main className="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-10 md:py-14">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <Link
-                        href="/#projects_sec"
+                        href="/#portfolio_sec"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-secondaryWhite hover:text-primaryYellow transition-colors"
                     >
                         <ArrowLeft size={16} />
