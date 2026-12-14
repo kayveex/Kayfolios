@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import HackerLoader from "./HackerLoader";
 
 const BOOT_MS = 1050;
+const READY_HOLD_MS = 350;
 const FADE_MS = 350;
 
 const HackerBootOverlay = () => {
@@ -14,29 +15,20 @@ const HackerBootOverlay = () => {
             setPhase("ready");
         }, BOOT_MS);
 
-        return () => clearTimeout(readyTimer);
-    }, []);
+        const fadeTimer = setTimeout(() => {
+            setPhase("fading");
+        }, BOOT_MS + READY_HOLD_MS);
 
-    const handleStart = () => {
-        if (phase !== "ready") return;
-        setPhase("fading");
-        setTimeout(() => {
+        const doneTimer = setTimeout(() => {
             setPhase("done");
-        }, FADE_MS);
-    };
+        }, BOOT_MS + READY_HOLD_MS + FADE_MS);
 
-    useEffect(() => {
-        if (phase !== "ready") return;
-        const onKey = (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleStart();
-            }
+        return () => {
+            clearTimeout(readyTimer);
+            clearTimeout(fadeTimer);
+            clearTimeout(doneTimer);
         };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [phase]);
+    }, []);
 
     if (phase === "done") return null;
 
@@ -54,7 +46,6 @@ const HackerBootOverlay = () => {
                 command="boot --kernel=kayfolios --db=supabase"
                 statusText="Decrypting & loading modules..."
                 ready={phase === "ready" || phase === "fading"}
-                onStart={handleStart}
             />
         </div>
     );

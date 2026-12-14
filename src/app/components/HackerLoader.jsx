@@ -1,18 +1,17 @@
 "use client";
 
-import { Play, TerminalWindow } from "@phosphor-icons/react";
+import { TerminalWindow } from "@phosphor-icons/react";
 
 const HackerLoader = ({
     command = "boot --kernel=kayfolios --db=supabase",
     statusText = "Initializing interface...",
     ready = false,
-    onStart,
 }) => {
     return (
         <div
             role="status"
             aria-live="polite"
-            aria-label={ready ? "System ready. Press START to enter." : statusText}
+            aria-label={ready ? "System ready. Entering workspace." : statusText}
             className="min-h-screen bg-background text-primaryWhite flex flex-col items-center justify-center px-6 py-12"
         >
             {/* Top Progress Line */}
@@ -73,7 +72,7 @@ const HackerLoader = ({
                         </p>
                         {ready && (
                             <p className="text-primaryYellow font-semibold pt-0.5 animate-hacker-line-1">
-                                [RDY] All modules loaded. Press START to continue.
+                                [RDY] All modules loaded. Entering workspace...
                             </p>
                         )}
                     </div>
@@ -85,24 +84,14 @@ const HackerLoader = ({
                         </div>
                     </div>
 
-                    {/* START Button */}
-                    <div className="pt-3 flex items-center justify-between gap-3">
+                    {/* Status Footer */}
+                    <div className="pt-2 flex items-center justify-between gap-3">
                         <span className="text-[11px] text-secondaryWhite">
                             {ready ? "100% complete" : "Loading system..."}
                         </span>
-                        <button
-                            type="button"
-                            disabled={!ready}
-                            onClick={onStart}
-                            className={`px-5 py-2 text-xs sm:text-sm font-bold border-2 inline-flex items-center gap-2 transition-all duration-150 ${
-                                ready
-                                    ? "bg-primaryYellow text-background border-primaryYellow shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer"
-                                    : "bg-surfaceDark text-secondaryWhite/50 border-primaryWhite/20 cursor-not-allowed"
-                            }`}
-                        >
-                            <Play size={15} weight="fill" />
-                            START
-                        </button>
+                        <span className="text-[11px] font-semibold text-primaryYellow">
+                            {ready ? "Launching..." : "Please wait"}
+                        </span>
                     </div>
                 </div>
             </div>

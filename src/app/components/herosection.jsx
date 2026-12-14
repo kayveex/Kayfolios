@@ -11,32 +11,32 @@ import {
 } from "@phosphor-icons/react";
 import Typewriter from "typewriter-effect";
 
-const SOCIAL_LINKS = [
-    {
-        href: "https://www.linkedin.com/in/kornelius-rhesa/",
-        label: "LinkedIn",
-        icon: LinkedinLogo,
-        weight: "fill",
-    },
-    {
-        href: "https://github.com/kayveex",
-        label: "GitHub",
-        icon: GithubLogo,
-        weight: "fill",
-    },
-    {
-        href: "https://wa.me/6282110674993",
-        label: "WhatsApp",
-        icon: WhatsappLogo,
-        weight: "regular",
-    },
-    {
-        href: "https://discord.com/users/243635732617494529",
-        label: "Discord",
-        icon: DiscordLogo,
-        weight: "regular",
-    },
-];
+// const SOCIAL_LINKS = [
+//     {
+//         href: "https://www.linkedin.com/in/kornelius-rhesa/",
+//         label: "LinkedIn",
+//         icon: LinkedinLogo,
+//         weight: "fill",
+//     },
+//     {
+//         href: "https://github.com/kayveex",
+//         label: "GitHub",
+//         icon: GithubLogo,
+//         weight: "fill",
+//     },
+//     {
+//         href: "https://wa.me/6282110674993",
+//         label: "WhatsApp",
+//         icon: WhatsappLogo,
+//         weight: "regular",
+//     },
+//     {
+//         href: "https://discord.com/users/243635732617494529",
+//         label: "Discord",
+//         icon: DiscordLogo,
+//         weight: "regular",
+//     },
+// ];
 
 const HeroSection = () => {
     return (
@@ -98,7 +98,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* Social Links */}
-                <div id="socmed-btn" className="flex flex-row flex-wrap items-center gap-2.5 mt-6">
+                {/* <div id="socmed-btn" className="flex flex-row flex-wrap items-center gap-2.5 mt-6">
                     {SOCIAL_LINKS.map((item) => {
                         const Icon = item.icon;
                         return (
@@ -114,7 +114,7 @@ const HeroSection = () => {
                             </a>
                         );
                     })}
-                </div>
+                </div> */}
             </div>
 
             {/* Right Visual & Status Badge */}
